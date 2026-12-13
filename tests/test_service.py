@@ -1,17 +1,17 @@
 from __future__ import annotations
 
-from contextlib import closing
-from http.client import HTTPConnection
 import os
 import threading
 import unittest
+from contextlib import closing
+from http.client import HTTPConnection
 from unittest.mock import patch
 
 from hooklab import coach
 from hooklab.apify import Apify, Problem
+from hooklab.research import normalize
 from hooklab.server import LocalHTTP
 from hooklab.service import Workspace
-from hooklab.research import normalize
 
 
 class Loopback(unittest.TestCase):
@@ -35,7 +35,9 @@ class Loopback(unittest.TestCase):
                 "Content-Type": "application/json",
                 **(extra or {}),
             }
-            http.request(method, path, b"{}", headers)
+            # Match browser GETs. Leaving an unread body on the socket can
+            # interrupt a large response when a loopback connection closes.
+            http.request(method, path, b"{}" if method == "POST" else None, headers)
             r = http.getresponse()
             return r.status, r.read(), dict(r.headers)
 
@@ -67,6 +69,7 @@ class Loopback(unittest.TestCase):
     def test_no_session(self):
         for command in (
             "workspace",
+            "owners",
             "profile",
             "save",
             "voice",
@@ -112,9 +115,8 @@ class Dependencies(unittest.TestCase):
             self.assertEqual(api.recent(), [])
 
     def test_no_model_credentials_without_configuration(self):
-        with patch.dict(os.environ, {}, clear=True):
-            with self.assertRaises(Problem):
-                coach.generate(None, {})
+        with patch.dict(os.environ, {}, clear=True), self.assertRaises(Problem):
+            coach.generate(None, {})
 
     def test_missing_proof_retries_have_a_limit(self):
         from unittest.mock import Mock
@@ -134,13 +136,13 @@ class Dependencies(unittest.TestCase):
         ):
             result = coach.generate(
                 db,
-                dict(
-                    idea="Films",
-                    viewer="editors",
-                    reference="",
-                    proof="",
-                    payoff="Read the result",
-                ),
+                {
+                    "idea": "Films",
+                    "viewer": "editors",
+                    "reference": "",
+                    "proof": "",
+                    "payoff": "Read the result",
+                },
             )
         self.assertEqual(generate.call_count, 3)
         self.assertEqual(len(result), 3)

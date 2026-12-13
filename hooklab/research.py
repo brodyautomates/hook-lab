@@ -102,7 +102,9 @@ def opening(transcript, caption):
         if len(spoken_words(line)) < 2:
             continue
         if source == "caption" and re.match(
-            r"^(comment|follow|dm|save this|link in|tag a|subscribe)\b", line, re.I
+            r"^(comment|follow|dm|save this|link in|tag a|subscribe)\b",
+            line,
+            re.IGNORECASE,
         ):
             continue
         sentence = re.split(r"(?<=[.?!])\s+", line, maxsplit=1)[0].strip()

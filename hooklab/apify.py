@@ -49,10 +49,26 @@ def clean_id(v) -> str:
     return v
 
 
+def run_reference(value) -> str:
+    """Extract an ID locally. Never follow a pasted URL or retain its query."""
+    if isinstance(value, str):
+        value = value.strip()
+        if re.fullmatch(r"[A-Za-z0-9_-]{5,64}", value):
+            return value
+        match = re.fullmatch(
+            r"https://console\.apify\.com/actors/runs/([A-Za-z0-9_-]{5,64})"
+            r"(?:/(?:log|input|output|storage|stats))?/?(?:[?#][^\s]*)?",
+            value,
+        )
+        if match:
+            return match[1]
+    raise Problem("Use a run ID or an Apify Console run link from the Runs tab.")
+
+
 def instagram_target(value: str) -> str:
     # Only identifiers reach the Actor, never an arbitrary URL.
     handle = value.strip().lstrip("@")
-    if re.match(r"^(?:www\.)?instagram\.com/", handle, flags=re.I):
+    if re.match(r"^(?:www\.)?instagram\.com/", handle, flags=re.IGNORECASE):
         handle = "https://" + handle
     if handle.startswith(("https://", "http://")):
         u = urllib.parse.urlsplit(handle)
@@ -116,18 +132,19 @@ def plan(spec: dict) -> tuple[dict, str]:
     }, f"{cap:.2f}"
 
 
+def estimate_items(body: dict, rates: dict) -> dict:
+    """Assume one started minute per reel when transcription is enabled."""
+    count = len(body["username"]) * body["resultsLimit"]
+    parts = {"Run start": rates["actor-start"], "Reels": rates["reel"] * count}
+    if body["includeTranscript"]:
+        parts["Speech transcripts"] = rates["transcript"] * count
+    if body["includeSharesCount"]:
+        parts["Share counts"] = rates["shares-count"] * count
+    return {k: round(v, 7) for k, v in parts.items()}
+
+
 def estimate(body: dict, rates: dict) -> float:
-    n = len(body["username"]) * body["resultsLimit"]
-    return round(
-        rates["actor-start"]
-        + n
-        * (
-            rates["reel"]
-            + rates["transcript"] * body["includeTranscript"]
-            + rates["shares-count"] * body["includeSharesCount"]
-        ),
-        5,
-    )
+    return round(sum(estimate_items(body, rates).values()), 5)
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):

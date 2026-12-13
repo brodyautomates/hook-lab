@@ -1,17 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  Plus,
-  LayoutGrid,
-  Clapperboard,
-  PenLine,
-  Mic2,
-  ChartNoAxesColumn,
-  ChevronDown,
-  ArrowRight,
-  Unplug,
-  RefreshCw,
-} from "lucide-react";
+import { ArrowRight, Unplug } from "lucide-react";
+import { Frame } from "./frame";
 import {
   call,
   errorMessage,
@@ -22,27 +12,23 @@ import {
   type View,
   type Session,
 } from "./model";
-import { Brand, Alert, Busy, Ext, Dialog } from "./pieces";
+import { Alert, Busy, Ext, Dialog } from "./pieces";
 import { SignIn, ImportPanel, Empty } from "./connection";
 import { Research } from "./research";
 import { Study } from "./study";
 import { Writer } from "./studio";
 import { Voice, Results } from "./results";
 
-const views = {
-  Research: LayoutGrid,
-  Breakdown: Clapperboard,
-  Write: PenLine,
-  Voice: Mic2,
-  Results: ChartNoAxesColumn,
-};
 function Home({ session, logout }: { session: Session; logout: () => void }) {
   const [data, set] = useState<Data | null>(null),
     [error, fail] = useState(""),
-    [view, go] = useState<View>("Research");
+    [view, go] = useState<View>("Breakouts");
   const [chosen, choose] = useState(""),
     [request, select] = useState({ id: "", key: 0 }),
-    [modal, show] = useState<string | null>(null);
+    [modal, show] = useState<{
+      targets: string;
+      initialTab?: "new" | "existing";
+    } | null>(null);
   const [user, menu] = useState(false),
     [message, say] = useState(""),
     [writing, mount] = useState(false);
@@ -87,8 +73,8 @@ function Home({ session, logout }: { session: Session; logout: () => void }) {
     go(tab);
     window.scrollTo(0, 0);
   }
-  function add(targets = "") {
-    show(targets);
+  function add(targets = "", initialTab?: "new" | "existing") {
+    show({ targets, initialTab });
   }
   if (!data)
     return (
@@ -121,66 +107,11 @@ function Home({ session, logout }: { session: Session; logout: () => void }) {
   const active = data.runs.filter((r) => !complete(r.state));
   return (
     <>
-      <header className="appbar">
-        <div className="shell">
-          <div className="identity">
-            <Brand />
-            <span className="divider" />
-            Hook Lab
-          </div>
-          {has && (
-            <nav>
-              {(Object.keys(views) as View[]).map((key) => {
-                const Icon = views[key];
-                return (
-                  <button
-                    className={view === key ? "on" : ""}
-                    key={key}
-                    aria-current={view === key ? "page" : undefined}
-                    onClick={() => navigate(key)}
-                  >
-                    <Icon size={16} />
-                    {key}
-                  </button>
-                );
-              })}
-            </nav>
-          )}
-          <div className="row compact">
-            {has && (
-              <button
-                className="primary new"
-                aria-label="Add reels"
-                onClick={() => add()}
-              >
-                <Plus size={17} />
-                <span>Add reels</span>
-              </button>
-            )}
-            <button
-              aria-label="Apify account"
-              className="account"
-              onClick={() => menu(true)}
-            >
-              <span className="signal" />
-              Apify
-              <ChevronDown size={14} />
-            </button>
-          </div>
-        </div>
-      </header>
-      <main className="shell desk">
+      <Frame ctx={ctx} view={view} account={() => menu(true)}>
         {error && (
           <Alert>
             {error} <button onClick={reload}>Retry</button>
           </Alert>
-        )}
-        {active.length > 0 && (
-          <button className="activity" onClick={() => add()}>
-            <RefreshCw size={15} />
-            {active.length} Apify {active.length === 1 ? "run" : "runs"} to
-            check <ArrowRight size={16} />
-          </button>
         )}
         {!has ? (
           <Empty open={add} pending={!!active.length} />
@@ -199,19 +130,11 @@ function Home({ session, logout }: { session: Session; logout: () => void }) {
             {view === "Results" && <Results ctx={ctx} />}
           </>
         )}
-      </main>
-      <footer className="shell bar">
-        <span>
-          FounderOS &nbsp; / &nbsp; Hook Lab &nbsp; v{session.version}
-        </span>
-        <div className="row">
-          <Ext href={repository + "/blob/main/docs/START.md"}>Guide</Ext>
-          <Ext href="https://founderos.sh">FounderOS</Ext>
-        </div>
-      </footer>
+      </Frame>
       {modal !== null && (
         <ImportPanel
-          initial={modal}
+          initial={modal.targets}
+          initialTab={modal.initialTab}
           runs={data.runs}
           close={() => show(null)}
           reload={reload}
@@ -233,7 +156,7 @@ function Home({ session, logout }: { session: Session; logout: () => void }) {
             <button
               onClick={() => {
                 menu(false);
-                add();
+                add("", "existing");
               }}
             >
               Run history <ArrowRight size={16} />

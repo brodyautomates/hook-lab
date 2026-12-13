@@ -8,7 +8,8 @@ To run the app as a user, use the [quick start](docs/START.md). These instructio
 - `hooklab/service.py` controls authenticated operations and one-use quotes. `server.py` is the loopback HTTP boundary.
 - `hooklab/store.py` records provider observations and the separate editorial records. `research.py` and `playbook.py` produce the comparisons.
 - `hooklab/writing.py`, `lint.py` and `coach.py` implement local review, revision history and optional model calls.
-- `studio/src/` contains the React and TypeScript sources. `scripts/build.mjs` bundles code, styling, fonts and the product marks into `hooklab/app.html`. Regenerate the file after frontend edits.
+- `studio/src/` contains the React and TypeScript sources. `frame.tsx` handles navigation. `metrics.ts` powers the chart, `field.tsx` renders Breakouts and `overview.tsx` contains the other Content Lab views. Unit tests for the chart and blind comparisons are in `studio/tests`.
+- `scripts/build.mjs` bundles code, styling, fonts, the product marks and the static connection preview from `docs/assets/field.jpg` into `hooklab/app.html`. Regenerate it after frontend or preview edits.
 - `docs/` is a read-only installation guide and walkthrough. It must never accept a token or open a workspace.
 
 ## Run the checks

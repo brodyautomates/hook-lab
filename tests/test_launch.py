@@ -1,5 +1,6 @@
 import unittest
-from hooklab.writing import clean_brief, candidates, review
+
+from hooklab.writing import candidates, clean_brief, review
 
 
 class Lines(unittest.TestCase):

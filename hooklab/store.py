@@ -5,14 +5,14 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-from pathlib import Path
 import sqlite3
 from datetime import datetime, timezone
+from pathlib import Path
 from uuid import uuid4
 
 from .apify import Problem
 from .playbook import learning
-from .research import analyze, normalize, patterns, text, canonical, number
+from .research import analyze, canonical, normalize, number, patterns, text
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS runs(
@@ -254,6 +254,7 @@ class Store:
             "outcomes": self.list_all("outcomes"),
             "voice": self.get_pref("voice", {}),
             "patterns": patterns(posts),
+            "owners": self.get_pref("owners", []),
             "favorites": self.get_pref("favorites", []),
             "learning": learning(self),
         }

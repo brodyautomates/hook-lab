@@ -2,7 +2,7 @@
 
 import hashlib
 from pathlib import Path
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
@@ -31,6 +31,7 @@ EXTRAS = (
     "docs/START.md",
     "docs/PRIVACY.md",
     "docs/CLAUDE.md",
+    "docs/CLI.md",
     "docs/METHOD.md",
     "docs/CASE-STUDY.md",
 )

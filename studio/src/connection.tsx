@@ -7,7 +7,7 @@ import {
   LockKeyhole,
   History,
 } from "lucide-react";
-import { Brand, Ext, Wave, Alert, Busy, Dialog } from "./pieces";
+import { Brand, Ext, Alert, Busy, Dialog } from "./pieces";
 import {
   call,
   complete,
@@ -23,6 +23,19 @@ import {
   type RemoteRun,
   type Quote,
 } from "./model";
+
+function Preview() {
+  return (
+    <figure className="workspace-preview">
+      <div
+        role="img"
+        aria-label="Breakouts shows each reel as a point on a chart of relative views and audience engagement."
+        className="workspace-still"
+      />
+      <figcaption>Content Lab · Breakouts · Fictional reels</figcaption>
+    </figure>
+  );
+}
 
 export function SignIn({
   state,
@@ -62,16 +75,16 @@ export function SignIn({
       <main className="login">
         <div className="intro">
           <div className="eyebrow green">
-            <span className="signal" /> Short-form research studio
+            <span className="signal" /> FounderOS Content Lab
           </div>
           <h1>
             Hook Lab<span className="green">.</span>
           </h1>
           <p>
-            Compare opening lines against reel performance. Turn the best ideas
-            into a brief you can film.
+            Find the reels that beat a creator’s usual views. Study the first
+            line and write one you can prove.
           </p>
-          <Wave />
+          <Preview />
         </div>
         <form onSubmit={connect} className="panel sign stack">
           <div className="inline small muted">
@@ -150,19 +163,21 @@ export function SignIn({
 
 export function ImportPanel({
   initial,
+  initialTab,
   close,
   reload,
   notify,
   runs,
 }: {
   initial: string;
+  initialTab?: "new" | "existing";
   close: () => void;
   reload: () => Promise<void>;
   notify: (s: string) => void;
   runs: Run[];
 }) {
   const [mode, setMode] = useState<"new" | "existing" | "tracking">(
-    initial ? "new" : runs.length ? "existing" : "new",
+    initialTab ?? (initial ? "new" : runs.length ? "existing" : "new"),
   );
   const [targets, setTargets] = useState(initial),
     [limit, setLimit] = useState("6"),
@@ -207,7 +222,10 @@ export function ImportPanel({
         if (!complete(r.state)) timer = window.setTimeout(sync, 7000);
         else {
           await reload();
-          if (r.stored) notify(`Loaded ${r.stored} reels from Apify`);
+          if (r.stored)
+            notify(
+              `Loaded ${r.stored} ${r.stored === 1 ? "reel" : "reels"} from Apify`,
+            );
         }
       } catch (e) {
         if (alive) setError(errorMessage(e));
@@ -220,7 +238,11 @@ export function ImportPanel({
     };
   }, [tracking, retry]);
   function track(id: string) {
-    setTracking(id);
+    if (!id.trim()) {
+      setError("Enter an Apify run ID or Console link.");
+      return;
+    }
+    setTracking(id.trim());
     setResult(null);
     setMode("tracking");
     setError("");
@@ -289,6 +311,7 @@ export function ImportPanel({
         <div className="tabs even">
           <button
             className={mode === "new" ? "on" : ""}
+            disabled={!!busy}
             onClick={() => change("new")}
           >
             <Plus size={16} />
@@ -296,6 +319,7 @@ export function ImportPanel({
           </button>
           <button
             className={mode === "existing" ? "on" : ""}
+            disabled={!!busy}
             onClick={() => change("existing")}
           >
             <History size={16} />
@@ -398,7 +422,11 @@ export function ImportPanel({
               <small>Up to</small>
               <b>
                 {quote.settings.username.length * quote.settings.resultsLimit}{" "}
-                reels
+                {quote.settings.username.length *
+                  quote.settings.resultsLimit ===
+                1
+                  ? "reel"
+                  : "reels"}
               </b>
             </div>
             <div>
@@ -410,6 +438,21 @@ export function ImportPanel({
               <b className="green">${quote.cap}</b>
             </div>
           </div>
+          <dl className="costs">
+            {Object.entries(quote.items).map(([label, amount]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>
+                  {amount.toLocaleString("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    minimumFractionDigits: 3,
+                    maximumFractionDigits: 5,
+                  })}
+                </dd>
+              </div>
+            ))}
+          </dl>
           <p className="small">
             {quote.live
               ? "Using the listed Apify free-tier rates."
@@ -459,8 +502,10 @@ export function ImportPanel({
           >
             <input
               required
-              aria-label="Run ID"
-              placeholder="Paste run ID"
+              aria-label="Run ID or Apify Console link"
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="Run ID or Console link"
               value={manual}
               onChange={(e) => setManual(e.target.value)}
             />
@@ -474,7 +519,7 @@ export function ImportPanel({
             {!remote && !existing.length ? (
               <Busy>Loading runs</Busy>
             ) : !existing.length ? (
-              <p>No runs listed. Enter an ID above or choose New run.</p>
+              <p>No runs listed. Paste a run link or choose New run.</p>
             ) : (
               existing.map((r) => (
                 <button
@@ -512,10 +557,13 @@ export function ImportPanel({
             (result.stored ? (
               <>
                 <div>
-                  <h2 className="green">{result.stored} reels ready</h2>
+                  <h2 className="green">
+                    {result.stored} {result.stored === 1 ? "reel" : "reels"}{" "}
+                    ready
+                  </h2>
                   <p>
-                    {result.received} rows read · {money(result.cost)} reported
-                    run cost
+                    {result.received} {result.received === 1 ? "row" : "rows"}{" "}
+                    read · {money(result.cost)} reported run cost
                   </p>
                 </div>
                 {result.received === 1000 && (
@@ -550,7 +598,11 @@ export function ImportPanel({
               </button>
             </div>
           )}
-          <Ext href={runUrl(tracking)}>View run in Apify</Ext>
+          {result ? (
+            <Ext href={runUrl(result.id)}>View run in Apify</Ext>
+          ) : (
+            <Ext href={consoleRuns}>View runs in Apify</Ext>
+          )}
         </div>
       )}
     </Dialog>
@@ -560,7 +612,7 @@ export function Empty({
   open,
   pending,
 }: {
-  open: (s?: string) => void;
+  open: (s?: string, tab?: "existing" | "new") => void;
   pending: boolean;
 }) {
   return (
@@ -580,17 +632,23 @@ export function Empty({
           strongest evidence to write your own opening.
         </p>
         <div className="row wrap">
-          <button className="primary large" onClick={() => open("")}>
+          <button
+            className="primary large"
+            onClick={() => open("", pending ? "existing" : "new")}
+          >
             {pending ? "View runs" : "Choose reels"}
             <ArrowRight size={17} />
           </button>
-          <Ext href={repository + "/blob/main/docs/START.md"}>
-            First run guide
-          </Ext>
+          <button
+            className="large"
+            onClick={() => open("", pending ? "new" : "existing")}
+          >
+            {pending ? "New run" : "Open existing run"}
+          </button>
         </div>
-        <small>Start small. Review the price before any new run.</small>
+        <small>You’ll see the estimated price before starting a new run.</small>
       </div>
-      <Wave />
+      <Preview />
     </section>
   );
 }

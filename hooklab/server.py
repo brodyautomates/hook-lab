@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from importlib.resources import files
 import json
 import re
 import sqlite3
 import threading
 import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from importlib.resources import files
 
 from .apify import Problem
 from .service import Workspace
@@ -118,7 +118,7 @@ class Handler(BaseHTTPRequestHandler):
                     "error": "Check local storage permissions, available space and your connection."
                 },
             )
-        except Exception:
+        except Exception:  # noqa: BLE001 - Keep provider errors and private data off the wire.
             self.send(
                 500,
                 {

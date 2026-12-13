@@ -75,6 +75,7 @@ export type Quote = {
   live: boolean;
   cap: string;
   rates: Record<string, number>;
+  items: Record<string, number>;
   settings: {
     includeTranscript: boolean;
     includeSharesCount: boolean;
@@ -178,10 +179,21 @@ export type Data = {
   voice: Voice;
   drafts: Draft[];
   outcomes: Outcome[];
+  owners: string[];
   favorites: string[];
   patterns: Pattern[];
 };
-export type View = "Research" | "Breakdown" | "Write" | "Voice" | "Results";
+export type View =
+  | "Research"
+  | "Breakdown"
+  | "Write"
+  | "Voice"
+  | "Results"
+  | "Today"
+  | "Radar"
+  | "Breakouts"
+  | "Playbook"
+  | "Creatorverse";
 export type Context = {
   session: Session;
   data: Data;
@@ -189,7 +201,7 @@ export type Context = {
   navigate: (view: View, post?: string) => void;
   reload: () => Promise<void>;
   notify: (s: string) => void;
-  add: (targets?: string) => void;
+  add: (targets?: string, initialTab?: "new" | "existing") => void;
 };
 export const repository = "https://github.com/brodyautomates/hook-lab";
 export const consoleRuns =

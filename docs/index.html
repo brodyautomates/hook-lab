@@ -8,12 +8,27 @@
       content="Hook Lab by FounderOS. Compare real Instagram openings, check the claim and turn the best idea into a shoot brief. Runs on your computer with Apify."
     />
     <meta property="og:title" content="Hook Lab · FounderOS" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://brodyautomates.github.io/hook-lab/"
+    />
+    <meta
+      property="og:description"
+      content="Compare real Instagram openings, check the transcript and leave with a shoot brief. A free local app for your Apify account."
+    />
+    <meta
+      property="og:image:alt"
+      content="FounderOS Hook Lab by Brody Glanville. Study real reels. Write a better first line. Apify required."
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
     <meta
       property="og:image"
       content="https://brodyautomates.github.io/hook-lab/assets/social.png"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#141719" />
+    <meta name="theme-color" content="#182826" />
     <title>Hook Lab by FounderOS — Get started</title>
     <link rel="icon" href="assets/mark.png" />
     <link rel="stylesheet" href="guide.css" />
@@ -27,43 +42,69 @@
           src="assets/founderos.svg"
           alt="FounderOS"
       /></a>
-      <nav>
-        <a href="#start">Install</a
-        ><a href="https://github.com/brodyautomates/hook-lab">GitHub ↗</a>
+      <nav aria-label="Resources">
+        <a href="#watch">Walkthrough</a><a href="#start">Install</a>
+        <a href="https://github.com/brodyautomates/hook-lab">GitHub ↗</a>
       </nav>
     </header>
     <main>
       <section class="wrap hero">
         <article>
-          <div class="tag"><i></i>Short-form research studio</div>
           <h1>Hook Lab<em>.</em></h1>
           <p>
-            See which opening got more views. Check the transcript, borrow the
-            structure and leave with a first line you can prove.
+            Find the reels that beat a creator’s usual views. Study the opening
+            and turn your own idea into a shoot brief.
           </p>
           <div class="actions">
             <a
               class="button"
               href="https://github.com/brodyautomates/hook-lab/releases/latest/download/Hook-Lab.zip"
-              >Download Hook Lab <span>↓</span></a
-            ><a href="#start">Setup guide ↓</a>
+              >Download Hook Lab <span aria-hidden="true">↓</span></a
+            >
+            <small>Apify required · Python 3.9+</small>
           </div>
-          <small>Mac, Windows and Linux · Python 3.9+ · Apify required</small>
         </article>
-        <figure id="watch">
-          <video
-            controls
-            playsinline
-            preload="none"
-            poster="assets/workspace.jpg"
-            width="1440"
-            height="966"
-            aria-label="Hook Lab walkthrough with on-screen instructions and fictional reels"
-            src="assets/walkthrough.mp4"
-          ></video>
+        <figure class="gallery" aria-label="Content Lab screenshots">
+          <div class="between choose">
+            <div class="previews" role="group" aria-label="Preview a view">
+              <button data-view="field" aria-pressed="true">Breakouts</button>
+              <button data-view="today" aria-pressed="false">Today</button>
+              <button data-view="radar" aria-pressed="false">Radar</button>
+            </div>
+            <a class="watch" href="#watch"
+              ><span aria-hidden="true">▷</span> Watch the walkthrough</a
+            >
+          </div>
+          <a
+            id="expand"
+            href="assets/field.jpg"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open full size screenshot"
+          >
+            <picture>
+              <source
+                media="(max-width: 590px)"
+                srcset="assets/field-mobile.jpg"
+                width="390"
+                height="844"
+              />
+              <img
+                id="shot"
+                src="assets/field.jpg"
+                alt="Breakouts view in Hook Lab. Each point shows one reel’s views against its creator’s baseline and the share of likes and comments per view."
+                width="1440"
+                height="966"
+                fetchpriority="high"
+              />
+            </picture>
+          </a>
           <figcaption class="between">
-            <span>Watch the workflow · Silent, with on-screen instructions</span
-            ><a href="assets/walkthrough.mp4">Open video ↗</a>
+            <span id="insight" aria-live="polite"
+              >One dot per reel. Look for openings with both strong views and
+              high engagement.</span
+            >
+            <span>Workspace preview · Fictional reels</span>
           </figcaption>
         </figure>
       </section>
@@ -106,8 +147,9 @@
             </p>
             <h3>Already have an Apify run?</h3>
             <p>
-              Pick <strong>Existing run</strong> to open a completed Instagram
-              Reel Scraper run from your account.
+              Pick <strong>Open existing run</strong> to open a completed
+              Instagram Reel Scraper run from your account. Select it from the
+              list or paste its Apify Console link.
             </p>
             <h3>First time here?</h3>
             <p>
@@ -122,9 +164,11 @@
             <div class="tag">03 &nbsp; / &nbsp; Make a brief</div>
             <h2>Pick a first line.</h2>
             <p>
-              Choose between two openings before you see the counts. Inspect the
-              timing, the turn and the payoff. In <strong>Write</strong>, use
-              your own evidence to shape the idea.
+              Select a point in <strong>Breakouts</strong> to see the spoken
+              opening and the numbers behind it. In
+              <strong>Reel library</strong>, pick between two lines before you
+              see the counts. Then select <strong>Write from this</strong> in
+              the breakdown.
             </p>
             <p>
               Review the 14 questions, then download a shoot brief. When you
@@ -138,6 +182,53 @@
             >
           </div>
         </div>
+      </section>
+      <section class="wrap film" id="watch">
+        <div>
+          <div class="tag"><i></i>Walkthrough</div>
+          <h2>From outlier to opening line.</h2>
+          <p>
+            Follow a reel into the transcript, check which posts set the
+            baseline and watch a made-up claim get flagged before filming.
+          </p>
+          <div class="chapters" aria-label="Walkthrough chapters" role="group">
+            <a href="assets/walkthrough.mp4#t=0"
+              ><time>0:00</time>Connect Apify</a
+            >
+            <a href="assets/walkthrough.mp4#t=3.6"
+              ><time>0:04</time>Find a breakout</a
+            >
+            <a href="assets/walkthrough.mp4#t=16.2"
+              ><time>0:16</time>Compare two openings</a
+            >
+            <a href="assets/walkthrough.mp4#t=23.2"
+              ><time>0:23</time>Inspect the baseline and transcript</a
+            >
+            <a href="assets/walkthrough.mp4#t=34.5"
+              ><time>0:35</time>Write and check the claim</a
+            >
+            <a href="assets/walkthrough.mp4#t=51.6"
+              ><time>0:52</time>Save the brief and log a result</a
+            >
+          </div>
+          <a class="read" href="#start">Set up Hook Lab ↑</a>
+        </div>
+        <figure>
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="assets/field.jpg"
+            width="1440"
+            height="966"
+            aria-label="Hook Lab walkthrough with on-screen instructions and fictional reels"
+            src="assets/walkthrough.mp4"
+          ></video>
+          <figcaption class="between">
+            <span>Silent · On-screen instructions · Fictional reels</span
+            ><a href="assets/walkthrough.mp4">Open video ↗</a>
+          </figcaption>
+        </figure>
       </section>
       <section class="wrap deep">
         <div>

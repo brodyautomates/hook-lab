@@ -2,8 +2,8 @@
 
 import unittest
 
-from hooklab.writing import review, clean_brief
 from hooklab.lint import check, passed
+from hooklab.writing import clean_brief, review
 
 # Test a narrow property, not whether a hook will go viral.
 MISSING = [

@@ -71,7 +71,9 @@ async function panel(name, html, height, cl = "") {
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({
     scale: name === "social" ? "css" : "device",
-    path: `docs/assets/${name}.png`,
+    ...(name === "social"
+      ? { path: "docs/assets/social.png" }
+      : { type: "jpeg", quality: 95, path: `docs/assets/${name}.jpg` }),
   });
 }
 try {

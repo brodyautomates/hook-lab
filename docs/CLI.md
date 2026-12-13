@@ -11,7 +11,7 @@ Account commands verify Apify. Set `APIFY_TOKEN` through a [hidden prompt](CLAUD
 | `--port 4567` | Set the loopback port for this launch |
 | `account` | Verify the token and print the current account's database path |
 | `runs` | List recent Apify Reel Scraper runs |
-| `sync RUN_ID` | Read an owned Apify run and store results when complete |
+| `sync RUN_ID` | Read an owned Apify run by ID or quoted Apify Console run link and store results when complete |
 | `profile` | Summarize creators, strong and weak openings, pattern groups and personal results |
 | `report` | Print the entire private workspace in JSON |
 | `study SHORTCODE` | Print the transcript, beat map and comparison cohort for an existing record |
@@ -24,7 +24,7 @@ Account commands verify Apify. Set `APIFY_TOKEN` through a [hidden prompt](CLAUD
 python3 hooklab.py scrape creator_one creator_two --limit 6 --transcripts --cap 1.00
 ```
 
-Replace the placeholders. The command shows a per-run estimate and requires a typed `RUN` in a terminal before charging. `--shares` is a paid-plan add-on. Use one or more direct reel links in place of handles for a targeted refresh. The spending cap is per run, in USD. A stopped CLI does not stop the actor. Use `sync` with the printed run ID to resume checking.
+Replace the placeholders. The command shows an itemized per-run estimate and requires a typed `RUN` in a terminal before charging. `--shares` is a paid-plan add-on. Use one or more direct reel links in place of handles for a targeted refresh. The spending cap is per run, in USD. A stopped CLI does not stop the actor. Use `sync` with the printed run ID to resume checking.
 
 ### Review input
 

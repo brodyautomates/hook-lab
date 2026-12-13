@@ -40,7 +40,7 @@ On Windows use `py -3 hooklab.py` for the last line. The repository includes the
 1. [Create an Apify account or sign in](https://console.apify.com/).
 2. Open [Settings → Integrations](https://console.apify.com/settings/integrations). Use an API token that can verify your account, access your Reel Scraper runs and read their datasets. Starting new runs also requires permission to run the actor.
 3. Check the browser address. It should be the local address printed in your terminal. Paste the token in **Apify API token** and click **Connect Apify**.
-4. Select **Choose reels**.
+4. Select **Open existing run** for a previous collection, or **Choose reels** to price a new one.
 
 Do not paste a token into GitHub, a chat, a support ticket or a public website. The app holds the token in memory. If you already exported `APIFY_TOKEN` before launching, choose **Connect Apify** to use it.
 
@@ -48,29 +48,40 @@ Do not paste a token into GitHub, a chat, a support ticket or a public website. 
 
 ## 3. Choose a run
 
-**Already use Apify?** Select **Existing run**. Choose a completed [Instagram Reel Scraper](https://apify.com/apify/instagram-reel-scraper) run owned by your connected account. You can also paste its run ID from Apify Console. Select the run ID, not the dataset ID. Hook Lab reads up to 1,000 results. This path never launches a new actor run.
+**Already use Apify?** Select **Open existing run** or the **Existing run** tab. Choose a completed [Instagram Reel Scraper](https://apify.com/apify/instagram-reel-scraper) run owned by your connected account. You can also paste the run ID or copy the full run link from Apify Console. Hook Lab reads the ID locally and verifies the run with Apify. Dataset links and shared exports will not work. Hook Lab reads up to 1,000 results. This path never launches a new actor run.
 
 **Starting fresh?** Select **New run**.
 
 1. Enter one public Instagram creator you can study, preferably an account with recent spoken reels. Start with six reels. You can paste multiple handles separated by commas or use direct reel links in a separate run.
 2. Leave **Speech transcripts** on for the first comparison. Leave **Share counts** off. The [actor input guide](https://apify.com/apify/instagram-reel-scraper/input-schema) describes both add-ons.
-3. Set your **Run cap** in USD. Select **Review estimated cost**. The preview assumes one started minute of audio per reel when speech is on. A long video can cost more than the estimate.
+3. Set your **Run cap** in USD. Select **Review estimated cost**. The preview separates the cost of the reels, speech and share counts. It assumes one started minute of audio per reel when speech is on. A long video can cost more than the estimate.
 4. Review [current Apify pricing](https://apify.com/apify/instagram-reel-scraper/pricing) and the total charge cap. Change the settings or explicitly confirm **Start Apify run**. Only confirmation starts a new job. Your Apify account pays for usage.
 5. When it completes, select **Explore reels**. Closing the browser does not stop a cloud run. Manage a running job in [Apify Console](https://console.apify.com/). Return through **Existing run** to read it.
 
 One direct reel is enough for a breakdown. Blind comparison needs two distinct spoken openings with views from one creator. An account with few comparable posts may have no multiples yet. You can still use the transcript, visual analysis and writing tools.
 
-## 4. Make your first brief
+## 4. Explore your reels
 
-1. **Research** — Choose A or B under **Blind comparison**, reveal the counts, then select **Study A** or **Study B**. A different subject or publish date can affect the outcome.
+Hook Lab opens **Content Lab → Breakouts** after your first import. Click a dot to inspect the opening and the comparison behind it. With the chart focused, use an arrow key to move and Enter to open a reel. On a small screen, swipe the filter rows or open the menu at the top left for the library.
+
+- **Views** shows recorded views. **Breakout ratio** shows how the reel performed against the same creator’s earlier median. If there are too few suitable comparisons, Hook Lab starts with Views.
+- **Depth** uses the available likes and comments per view. A reel without enough engagement data stays in **Reel library**. Select **All time** if you loaded older posts.
+- Choose **Your posts** below the chart to identify the profiles you manage. **Mine only** narrows the chart to those profiles and your confirmed cuts.
+- **Today** shows recent results. **Radar** shows recurring words. **Creatorverse** lists the sources you imported. Use **Add source** for another handle or **Run history** for a prior run. Reviewing a price never starts a scrape.
+
+[How these numbers work](https://github.com/brodyautomates/hook-lab/blob/main/docs/METHOD.md)
+
+## 5. Make your first brief
+
+1. **Reel library** — Choose A or B under **Blind comparison**, reveal the counts, then select **Study A** or **Study B**. A different subject or publish date can affect the outcome.
 2. **Breakdown** — Click a story beat. Compare it with another reel by the same creator. Optional **Match my video** reads a copy you have permission to use directly in this tab. Note the first frame, promise and payoff. Click **Write from this**.
-3. **Write** — Enter a short topic, a spoken outcome, your viewer, a concrete source note and the first frame. Use exact figures and units from the record you can show. Draft three options or write one yourself.
+3. **Studio** (Write in the sidebar) — Enter a short topic, a spoken outcome, your viewer, a concrete source note and the first frame. Use exact figures and units from the record you can show. Draft three options or write one yourself.
 4. **Review** — Choose a line, keep revisions and resolve any flagged checks. Read each editorial question and tick it only when satisfied. An unproven format stays marked as a test. Select **Save shoot brief**, then **Download shoot brief**.
-5. **Results** — After publishing, use **Add reels** to read your own URL via Apify. Choose **Record a cut** on the matching brief. Add optional three-second retention, leads and saves only when you have first-party evidence. New readings preserve the old ones.
+5. **Ledger** (Results in the sidebar) — After publishing, use **Add source** to read your own URL via Apify. Choose **Record a cut** on the matching brief. Add optional three-second retention, leads and saves only when you have first-party evidence. New readings preserve the old ones.
 
 **Voice** is optional. Save opening lines you wrote and phrases you avoid. This changes the order of local drafting options and the review. [Claude setup](https://github.com/brodyautomates/hook-lab/blob/main/docs/CLAUDE.md) explains the separate model paths.
 
-## 5. Close, reopen and update
+## 6. Close, reopen and update
 
 Save your brief before closing the tab. Use **Apify → Disconnect** and then press **Ctrl+C** in the terminal to stop the server. Reopen the launcher and reconnect the same Apify account on the same computer to resume. Your local database sits outside the install folder. For updates, extract the new release into a fresh folder. Keep the old folder until you verify the update.
 

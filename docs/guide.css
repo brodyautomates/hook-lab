@@ -16,19 +16,21 @@
 body {
   margin: 0;
   background:
-    radial-gradient(ellipse at 76% 12%, #22302a66, transparent 43%), #141719;
+    radial-gradient(ellipse at 76% 4%, #47615470, transparent 40%),
+    linear-gradient(158deg, #1d302f, #172725 59%, #121f1f);
+  -webkit-font-smoothing: antialiased;
   color: #f4f5f1;
   font:
     16px/1.53 Geist,
     sans-serif;
   letter-spacing: -0.015em;
-  --lime: #c7fc98;
-  --line: #383d3e;
-  --p: #b5bcbb;
+  --lime: #c5fa9f;
+  --line: #deffe823;
+  --p: #bfcec8;
 }
 .wrap {
   margin-inline: auto;
-  width: min(90%, 1360px);
+  width: min(91%, 1210px);
 }
 .between,
 nav,
@@ -47,7 +49,7 @@ nav {
 }
 header,
 footer {
-  padding: 32px 0;
+  padding: 22px 0;
   border-bottom: 1px solid var(--line);
 }
 .logo {
@@ -81,9 +83,10 @@ h3 {
   line-height: 1.1;
 }
 h1 {
-  font-size: clamp(74px, 7.3vw, 128px);
+  font-size: clamp(60px, 6vw, 94px);
   letter-spacing: -0.078em;
-  margin: 17px 0 19px -5px;
+  margin: 0 0 0 -3px;
+  white-space: nowrap;
 }
 h2 {
   font-size: clamp(27px, 2.25vw, 41px);
@@ -114,7 +117,7 @@ code {
   border-radius: 50%;
   background: var(--lime);
 }
-.hero,
+.film,
 .steps,
 .deep {
   display: grid;
@@ -123,19 +126,99 @@ code {
   align-items: center;
   padding: clamp(55px, 7vw, 112px) 0;
 }
-.hero > *,
+.film > *,
 .steps > *,
 .deep > * {
   min-width: 0;
 }
-.hero p,
+.film p,
 .deep p {
   font-size: clamp(18px, 1.39vw, 23px);
   line-height: 1.46;
   letter-spacing: -0.023em;
 }
 .hero p {
-  max-width: 43ch;
+  font-size: clamp(17px, 1.35vw, 21px);
+  max-width: 42ch;
+  letter-spacing: -0.021em;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.hero article {
+  display: flex;
+  gap: clamp(26px, 3vw, 62px);
+  align-items: center;
+  margin: clamp(28px, 3vw, 46px) auto;
+}
+.actions {
+  margin-left: auto;
+  align-items: center;
+  display: grid;
+  flex: none;
+  gap: 8px;
+  text-align: center;
+}
+.actions small {
+  font-size: 13px;
+}
+.choose {
+  margin-bottom: 15px;
+}
+.previews {
+  display: flex;
+  gap: 6px;
+}
+.previews button {
+  border-radius: 24px;
+  padding: 8px 18px;
+  font-size: 14px;
+}
+.watch {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: #e3eee8;
+  font-size: 14px;
+}
+.watch span {
+  color: var(--lime);
+  font-size: 18px;
+}
+.gallery {
+  margin-bottom: 60px;
+}
+.gallery img {
+  width: 100%;
+  display: block;
+  height: auto;
+}
+.gallery #expand {
+  display: block;
+  cursor: zoom-in;
+  overflow: hidden;
+  border-radius: 21px;
+  border: 1px solid #cffbe12b;
+  box-shadow:
+    0 28px 85px #02100e55,
+    0 0 0 6px #c8ffdb08;
+}
+.gallery figcaption {
+  margin-top: 20px;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+}
+.gallery figcaption span:last-child {
+  font-size: 12px;
+}
+.film {
+  padding-bottom: 0;
+  scroll-margin-top: 0;
+}
+.film h2 {
+  font-size: clamp(34px, 3.5vw, 54px);
+}
+#start {
+  scroll-margin-top: 24px;
 }
 p,
 figcaption,
@@ -147,21 +230,15 @@ strong {
   color: #edf2eb;
   font-weight: 550;
 }
-.actions {
-  margin: 30px 0 15px;
-  flex-wrap: wrap;
-  row-gap: 14px;
-  font-weight: 520;
-}
 button,
 .button {
-  background: #303438;
+  background: #dafced17;
   color: inherit;
   padding: 10px 16px;
   font: 500 14px Geist;
   border: 0;
   cursor: pointer;
-  border-radius: 8px;
+  border-radius: 100px;
 }
 .button {
   background: var(--lime);
@@ -212,7 +289,7 @@ figcaption {
   border-left: 1px solid var(--line);
 }
 .panel {
-  background: linear-gradient(145deg, #24292a, #1a1d20);
+  background: linear-gradient(145deg, #29403c, #182b28);
   border-radius: 20px;
   border: 1px solid var(--line);
 }
@@ -227,7 +304,7 @@ button[aria-pressed="true"] {
 }
 .code {
   padding: 8px 8px 8px 13px;
-  background: #121516;
+  background: #112120;
   border: 1px solid var(--line);
   border-radius: 10px;
   margin: 15px 0;
@@ -275,7 +352,7 @@ footer {
   .wrap {
     width: min(89%, 720px);
   }
-  .hero,
+  .film,
   .steps,
   .deep {
     grid-template-columns: 1fr;
@@ -296,14 +373,23 @@ footer {
     border: none;
     padding: 0;
   }
-  .hero {
-    padding: 47px 0;
+  .hero article {
+    flex-wrap: wrap;
+    gap: 18px 28px;
+    justify-content: space-between;
+  }
+  .hero article p {
+    max-width: 100%;
+    order: 3;
+  }
+  .film {
+    padding-bottom: 0;
   }
   .deep {
     padding: 61px 0;
   }
   .hero h1 {
-    font-size: clamp(64px, 13vw, 110px);
+    font-size: clamp(54px, 9vw, 80px);
   }
 }
 @media (max-width: 590px) {
@@ -338,9 +424,66 @@ footer {
   .tag {
     font-size: 11px;
   }
+  header nav a:first-child {
+    display: none;
+  }
+  .wrap.hero {
+    max-width: 440px;
+  }
+  .hero article {
+    display: grid;
+    gap: 15px;
+    margin: 27px auto 24px;
+  }
+  .hero article p {
+    order: 0;
+    font-size: 16px;
+  }
+  .hero h1 {
+    font-size: 54px;
+  }
   .actions {
-    font-size: 14px;
-    gap: 12px;
+    display: flex;
+    gap: 10px;
+    text-align: left;
+    margin: 0;
+    flex-wrap: wrap;
+  }
+  .actions small {
+    font-size: 12px;
+    flex: 1;
+    min-width: 84px;
+  }
+  .previews {
+    gap: 5px;
+  }
+  .previews button {
+    font-size: 13px;
+    padding: 8px 13px;
+  }
+  .choose .watch {
+    width: 32px;
+    height: 32px;
+    justify-content: center;
+    font-size: 0;
+    gap: 0;
+    border: 1px solid #dfffed55;
+    border-radius: 50%;
+  }
+  .choose .watch span {
+    font-size: 15px;
+  }
+  .gallery {
+    margin-bottom: 36px;
+  }
+  .gallery #expand {
+    border-radius: 16px;
+  }
+  .button span {
+    margin-left: 5px;
+  }
+  .choose.between {
+    gap: 4px;
   }
   .button {
     font-size: 15px;
@@ -353,5 +496,36 @@ footer {
     align-items: start;
     gap: 22px;
     flex-direction: column;
+  }
+}
+.chapters {
+  display: grid;
+  margin-top: 22px;
+  letter-spacing: -0.01em;
+  font-size: 15px;
+}
+.chapters a {
+  display: flex;
+  align-items: baseline;
+  gap: 17px;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.chapters time {
+  color: var(--lime);
+  font:
+    500 13px Mono,
+    monospace;
+}
+.chapters a:hover {
+  color: var(--lime);
+  text-decoration: none;
+}
+.film {
+  padding-bottom: 0;
+}
+@media (min-width: 1001px) and (max-width: 1150px) {
+  .hero p {
+    font-size: 16px;
   }
 }

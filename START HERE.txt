@@ -20,12 +20,14 @@ HOOK LAB    /    FOUNDEROS
    Get the token at https://console.apify.com/settings/integrations
    Paste it only in your running local app. Keep it out of chat and GitHub.
 
-5. Choose reels. Pick Existing run to read your own previous Instagram Reel
-   Scraper run, or enter one public handle under New run. Keep transcripts on
-   for spoken hooks. Check pricing and the cap before you start a paid run.
+5. Pick Open existing run to read your own previous Instagram Reel
+   Scraper run by ID or Apify Console link. You can also enter one public
+   handle through Choose reels. Keep transcripts on for spoken hooks. Review each
+   charge and your cap before you start a paid run.
 
-6. Pick an opening in Blind comparison. Reveal the view counts. Choose
-   Study A or Study B, then Write from this. Save your reviewed shoot brief.
+6. Pick a dot in Breakouts to see the opening. For a blind comparison,
+   open Reel library in the sidebar. Pick a line to reveal both view counts.
+   Choose Study A or Study B, then Write from this. Review and save your brief.
 
 Press Ctrl+C in the terminal to stop. A running Apify job continues in the
 cloud until it finishes or you stop it in Apify Console.

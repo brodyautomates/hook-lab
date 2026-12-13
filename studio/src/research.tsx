@@ -24,48 +24,20 @@ import {
 } from "./model";
 import { Badge, Ext } from "./pieces";
 
-function pairFor(posts: Reel[], seed: number) {
-  const groups = new Map<string, Reel[]>();
-  for (const p of posts) {
-    if (
-      p.source !== "spoken" ||
-      p.paid ||
-      p.pinned ||
-      p.views === null ||
-      !p.hook
-    )
-      continue;
-    const key = p.creator;
-    const g = groups.get(key) || [];
-    g.push(p);
-    groups.set(key, g);
-  }
-  const sets = [...groups.values()].filter((g) => g.length > 1);
-  if (!sets.length) return [];
-  const g = sets[seed % sets.length].sort((a, b) => b.views! - a.views!);
-  const i = Math.floor(seed / sets.length) % g.length,
-    a = g[i];
-  const cost = (p: Reel) =>
-    (p.window === a.window ? 0 : 3) +
-    (p.format === a.format ? 0 : 1) +
-    (p.views === a.views ? 4 : 0) +
-    Math.abs((p.duration ?? 0) - (a.duration ?? 0)) / 1000;
-  const other = g
-    .filter((p) => p.id !== a.id && p.hook !== a.hook)
-    .sort(
-      (p, q) =>
-        cost(p) - cost(q) ||
-        Math.abs(q.views! - a.views!) - Math.abs(p.views! - a.views!),
-    )[0];
-  if (!other) return [];
-  return (a.id.codePointAt(a.id.length - 1)! + seed) % 2 === 1
-    ? [a, other]
-    : [other, a];
-}
+import { pairFor } from "./pair";
+
 function FaceOff({ posts, go }: { posts: Reel[]; go: Context["navigate"] }) {
-  const [seed, change] = useState(0),
-    [pick, answer] = useState(-1);
-  const pair = useMemo(() => pairFor(posts, seed), [posts, seed]);
+  const [round, change] = useState({ seed: 0, previous: "" });
+  const [decision, choose] = useState({ key: "", index: -1 });
+  const { pair, id, more } = useMemo(
+    () => pairFor(posts, round.seed, round.previous),
+    [posts, round],
+  );
+  const key = pair.map((p) => p.id).join(":");
+  const pick = decision.key === key ? decision.index : -1;
+  function answer(index: number) {
+    choose({ key, index });
+  }
   if (pair.length < 2)
     return (
       <div className="panel pad stack">
@@ -91,16 +63,18 @@ function FaceOff({ posts, go }: { posts: Reel[]; go: Context["navigate"] }) {
           <span className="signal" />
           Blind comparison
         </div>
-        <button
-          className="plain"
-          onClick={() => {
-            change((n) => n + 1);
-            answer(-1);
-          }}
-        >
-          <Shuffle size={15} />
-          New pair
-        </button>
+        {more && (
+          <button
+            className="plain"
+            onClick={() => {
+              change((r) => ({ seed: r.seed + 1, previous: id }));
+              answer(-1);
+            }}
+          >
+            <Shuffle size={15} />
+            New pair
+          </button>
+        )}
       </div>
       <div>
         <h2>Which reel got more views?</h2>

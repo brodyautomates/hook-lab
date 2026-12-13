@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 from . import VERSION
-from .apify import Problem, TERMINAL
+from .apify import TERMINAL, Problem
 from .server import serve
 from .service import Workspace
 from .store import db_path
@@ -43,7 +43,9 @@ def args_for_cli(argv=None):
         "profile", help="Show creator baselines, outliers and the personal playbook."
     )
     sub.add_parser("report", help="Return workspace evidence as JSON.")
-    sub.add_parser("sync", help="Open an existing Apify run.").add_argument("run")
+    sub.add_parser(
+        "sync", help="Open an existing Apify run by ID or Console link."
+    ).add_argument("run")
     sub.add_parser("study", help="Get a line-by-line reel breakdown.").add_argument(
         "post"
     )
@@ -123,11 +125,22 @@ def main(argv=None):
             transcripts=a.transcripts,
         )
         print(json.dumps(q["settings"], indent=2), file=sys.stderr)
+        for label, amount in q["items"].items():
+            print(f"  {label}  ${amount:.4f}", file=sys.stderr)
+        if not q["live"]:
+            print(
+                "Using bundled reference rates. Verify pricing in Apify.",
+                file=sys.stderr,
+            )
         print(
             f"Estimate ${q['estimate']:.3f} at one started minute per reel. "
             f"Longer audio costs more. Run cap ${q['cap']}.",
             file=sys.stderr,
         )
+        if q["estimate"] > float(q["cap"]):
+            print(
+                "Estimate exceeds your cap. You may get fewer results.", file=sys.stderr
+            )
         if (
             not sys.stdin.isatty()
             or input("Type RUN to authorize one Apify run: ").strip() != "RUN"

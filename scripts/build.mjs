@@ -21,7 +21,9 @@ async function bundle() {
   const css =
     font("Geist", "geist") +
     font("Mono", "geist-mono") +
-    read("studio/src/app.css", "utf8");
+    read("studio/src/app.css", "utf8") +
+    read("studio/src/lab.css", "utf8") +
+    `.workspace-still{background-image:url("data:image/jpeg;base64,${data("docs/assets/field.jpg")}")}`;
   write(
     "hooklab/app.html",
     `<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><link rel="icon" href="data:image/png;base64,${data("studio/mark.png")}"><title>Hook Lab · FounderOS</title><style>${css}</style><div id="root"></div><script>${js}</script></html>`,

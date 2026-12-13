@@ -39,3 +39,51 @@ copy.addEventListener("click", async () => {
     copy.textContent = "Selected";
   }
 });
+
+const views = {
+  field: [
+    "One dot per reel. Look for openings with both strong views and high engagement.",
+    "Breakouts plots relative views and engagement. Rings identify your posts.",
+  ],
+  today: [
+    "Compare the last 30 days with the month before and count recent 3× posts.",
+    "Today shows a creator’s median relative views and recent breakout count.",
+  ],
+  radar: [
+    "Trace the words that keep coming up in spoken openings across twelve weeks.",
+    "Radar shows a stacked area chart of recurring words in spoken openings.",
+  ],
+};
+const previews = document.querySelectorAll("[data-view]");
+const shot = document.querySelector("#shot");
+for (const button of previews) {
+  button.addEventListener("click", () => {
+    const key = button.dataset.view;
+    for (const other of previews)
+      other.setAttribute("aria-pressed", String(other === button));
+    document.querySelector("#insight").textContent = views[key][0];
+    shot.alt = views[key][1];
+    document.querySelector("picture source").srcset =
+      "assets/" + key + "-mobile.jpg";
+    shot.src = "assets/" + key + ".jpg";
+    document.querySelector("#expand").href = shot.src;
+  });
+}
+
+const player = document.querySelector("#watch video");
+for (const link of document.querySelectorAll(".chapters a")) {
+  link.addEventListener("click", (event) => {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.altKey ||
+      event.shiftKey ||
+      event.button !== 0
+    )
+      return;
+    event.preventDefault();
+    player.currentTime = Number(link.hash.slice(3));
+    player.scrollIntoView({ block: "nearest" });
+    player.play().catch(() => player.focus());
+  });
+}

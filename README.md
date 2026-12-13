@@ -1,19 +1,23 @@
-<p align="center"><a href="https://brodyautomates.github.io/hook-lab/"><img src="docs/assets/cover.png" alt="FounderOS Hook Lab. Study real reels. Write a better first line. By Brody Glanville." width="100%"></a></p>
+<p align="center"><a href="https://brodyautomates.github.io/hook-lab/"><img src="docs/assets/cover.jpg" alt="FounderOS Hook Lab. Study real reels. Write a better first line. By Brody Glanville." width="100%"></a></p>
 
 # Hook Lab
 
-**Which of these two openings got more views?** Pick one before you see the numbers. Then open the transcript, compare the edits and write a first line you can back up on camera.
+**Which reels beat a creator’s usual views?** Look for the outliers in Breakouts. Pick a dot to see what the creator said, where the story changed and how the reel compared with earlier posts. Turn that research into an opening you can back up on camera.
 
 [**Download Hook Lab ↓**](https://github.com/brodyautomates/hook-lab/releases/latest/download/Hook-Lab.zip) &nbsp; · &nbsp; [Watch the walkthrough](https://brodyautomates.github.io/hook-lab/#watch) &nbsp; · &nbsp; [Installation guide](docs/START.md)
 
 Free, open-source software for Mac, Windows and Linux. **Requires Python 3.9+ and your own [Apify account](https://console.apify.com/).** Apify usage can cost money. The app previews the price and asks you to confirm a cap for each new run. Claude is optional.
 
-<p align="center"><img src="docs/assets/quick-start.png" width="100%" alt="01. Start with Apify"></p>
+<a href="https://brodyautomates.github.io/hook-lab/"><picture><source media="(max-width: 590px)" srcset="docs/assets/field-mobile.jpg"><img src="docs/assets/field.jpg" width="100%" alt="The green FounderOS Content Lab. Breakouts maps each reel’s relative views against its engagement per view."></picture></a>
+
+*Screenshots and the walkthrough use fictional reels. Your workspace starts with your own Apify run.* [Preview Breakouts, Today and Radar](https://brodyautomates.github.io/hook-lab/)
+
+<p align="center"><img src="docs/assets/quick-start.jpg" width="100%" alt="01. Start with Apify"></p>
 
 1. [Download the ZIP](https://github.com/brodyautomates/hook-lab/releases/latest/download/Hook-Lab.zip) and extract the whole folder. Install [Python](https://www.python.org/downloads/) if you need it.
 2. Open **Start Hook Lab.command** on Mac or **Start Hook Lab.cmd** on Windows. On Linux run `python3 hooklab.py` in the extracted folder. Keep the terminal open.
 3. Copy your [Apify token](https://console.apify.com/settings/integrations) into the local app at **127.0.0.1**. Never paste it into GitHub or chat.
-4. Choose a completed [Instagram Reel Scraper](https://apify.com/apify/instagram-reel-scraper) run you own. Or try one public handle, six reels and speech transcripts. Review the estimated cost before starting a new run.
+4. Select **Open existing run** to load a completed [Instagram Reel Scraper](https://apify.com/apify/instagram-reel-scraper) run you own from the list or paste its Apify Console link. Or select **Choose reels** and try one public handle, six reels and speech transcripts. Review the cost of each add-on before starting a new run.
 
 No Node, pip, database setup or separate model key is needed to get started. The full ZIP includes two Claude Code skills. For the smallest download, grab [hooklab.pyz](https://github.com/brodyautomates/hook-lab/releases/latest/download/hooklab.pyz) and run `python3 hooklab.pyz` or `py -3 hooklab.pyz`.
 
@@ -32,15 +36,28 @@ On Windows use `py -3 hooklab.py` for the last command. The interface is already
 
 [First run and troubleshooting](docs/START.md) · [Privacy and local storage](docs/PRIVACY.md) · [Current Apify pricing](https://apify.com/apify/instagram-reel-scraper/pricing)
 
-<p align="center"><img src="docs/assets/research.png" width="100%" alt="02. Find the opening"></p>
+<p align="center"><img src="docs/assets/research.jpg" width="100%" alt="02. Find the opening"></p>
+
+### Read the field
+
+- **Breakouts** plots one dot per eligible reel. Look to the right for a high view multiple and up for more engagement per view. Filter by creator, opening format, quadrant or time. With a small library, start with raw views.
+- **Your posts** puts rings around profiles you manage. **Today** compares the last 30 days with the 30 before and counts recent posts that hit 3× their baseline.
+- **Radar** shows recurring words in spoken openings across 12 weeks. Select a word to see the reels that used it. **Creatorverse** lets you choose which profiles to refresh and review the price first.
+
+<details>
+<summary>See the Today and Radar views</summary>
+
+![Recent view multiples and breakout counts for the selected profiles](docs/assets/today.jpg)
+
+![Topic tide shows which words keep appearing in spoken openings](docs/assets/radar.jpg)
+
+</details>
+
+### Which opening got more views?
 
 ![Hook Lab's reel library, including a blind comparison of two spoken opening lines](docs/assets/workspace.jpg)
 
-*The walkthrough and workspace screenshots use fictional reels. The app opens with your own verified Apify account.*
-
-### See what the numbers mean
-
-- **Research** keeps the counts hidden while you choose between spoken hooks from one creator. Explore the strongest and weakest examples or bookmark a reel.
+- **Reel library** keeps the counts hidden while you choose between spoken hooks from one creator. Explore the strongest and weakest examples or bookmark a reel.
 - **Breakdown** shows exactly which earlier posts contributed to the median. See when each number was measured and which comparisons have too little evidence.
 - **Story beats** aligns the transcript with an estimated timeline. Match your own copy of the video to inspect frames and possible cuts locally. Compare the opening, turn and payoff against a second reel.
 
@@ -53,7 +70,7 @@ A post with 36,000 views against a median of 12,000 reached **3.00×** its basel
 
 </details>
 
-<p align="center"><img src="docs/assets/write.png" width="100%" alt="03. Write, review, film"></p>
+<p align="center"><img src="docs/assets/write.jpg" width="100%" alt="03. Write, review, film"></p>
 
 ### Catch a line that sounds right and still gets the facts wrong
 
@@ -61,15 +78,15 @@ A post with 36,000 views against a median of 12,000 reached **3.00×** its basel
 
 This invented example passed every wording check. The proof check stopped it because the number had no source. [Read the 24-line test and reproduce it](docs/CASE-STUDY.md).
 
-**Write** gives you three editable starting points. Add your viewer, the outcome, the opening shot and the evidence you can show. Review [14 questions](.claude/skills/write-hooks/gate.md), keep revisions and export a Markdown shoot brief. A claim that matches a number still needs a human to verify the context.
+**Studio** (Write in the sidebar) gives you three editable starting points. Add your viewer, the outcome, the opening shot and the evidence you can show. Review [14 questions](.claude/skills/write-hooks/gate.md), keep revisions and export a Markdown shoot brief. A claim that matches a number still needs a human to verify the context.
 
 ![Writing and reviewing a hook against the research and the creator's evidence](docs/assets/writing.jpg)
 
-**Voice** uses your own opening lines to measure typical length, identify recurring starts and apply your avoid list. **Results** connects a published cut to its saved draft. Record first-party retention, leads and saves separately. After three distinct posts of a given opening type have retention readings, your personal playbook shows the median.
+**Voice** uses your own opening lines to measure typical length, identify recurring starts and apply your avoid list. **Ledger** (Results in the sidebar) connects a published cut to its saved draft. Record first-party retention, leads and saves separately. After three distinct posts of a given opening type have retention readings, your personal playbook shows the median. The **Playbook** tab also shows which spoken formats have enough examples to compare.
 
 **Use Claude if you want deeper rewrites.** In Claude Code, try `/study-reel` and `/write-hooks` from the full project directory. The app also supports an optional direct Claude API connection. [Configure Claude](docs/CLAUDE.md).
 
-<p align="center"><img src="docs/assets/build.png" width="100%" alt="04. Inside the repo"></p>
+<p align="center"><img src="docs/assets/build.jpg" width="100%" alt="04. Inside the repo"></p>
 
 | If you want to… | Start here |
 | --- | --- |
@@ -84,4 +101,4 @@ The Python service binds to loopback, stores observations in an account-specific
 
 Built by [Brody Glanville](https://github.com/brodyautomates). [MIT](LICENSE) · [Notices](NOTICE.md) · [Security](SECURITY.md)
 
-<a href="https://founderos.sh/"><img src="docs/assets/founderos.png" alt="Explore FounderOS" width="100%"></a>
+<a href="https://founderos.sh/"><img src="docs/assets/founderos.jpg" alt="Explore FounderOS" width="100%"></a>

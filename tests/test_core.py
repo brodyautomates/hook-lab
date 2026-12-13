@@ -3,14 +3,15 @@
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
+from typing import ClassVar
 from unittest.mock import patch
 
-from hooklab.apify import ACTOR_ID, Apify, FALLBACK, Problem, estimate, plan
+from hooklab import lint
+from hooklab.apify import ACTOR_ID, FALLBACK, Apify, Problem, estimate, plan
 from hooklab.research import analyze, beats, normalize, opening, patterns, window
 from hooklab.service import Workspace
 from hooklab.store import Store
 from hooklab.writing import clean_brief, review, voice_profile
-from hooklab import lint
 
 EPOCH = datetime(2026, 2, 1, tzinfo=timezone.utc)
 
@@ -154,7 +155,7 @@ class Measurement(unittest.TestCase):
 
 
 class Budget(unittest.TestCase):
-    spec = {
+    spec: ClassVar[dict] = {
         "targets": "@Example, example, https://www.instagram.com/example2/",
         "cap": "0.59",
         "limit": 5,
@@ -193,15 +194,17 @@ class Budget(unittest.TestCase):
         api = Apify("unit-test")
         api.account = "mine"
         for owner, actor in [("other", ACTOR_ID), ("mine", "not-reels")]:
-            with patch.object(
-                api,
-                "request",
-                return_value={
-                    "data": {"userId": owner, "actId": actor, "id": "abcdef"}
-                },
+            with (
+                patch.object(
+                    api,
+                    "request",
+                    return_value={
+                        "data": {"userId": owner, "actId": actor, "id": "abcdef"}
+                    },
+                ),
+                self.assertRaises(Problem),
             ):
-                with self.assertRaises(Problem):
-                    api.run("abcdef")
+                api.run("abcdef")
 
     def test_start_passes_the_confirmed_cap(self):
         api = Apify("unit-test")
@@ -298,6 +301,7 @@ class WorkspaceTest(unittest.TestCase):
             "generate",
             "quote",
             "workspace",
+            "owners",
             "outcome",
             "sync",
             "voice",
@@ -308,11 +312,27 @@ class WorkspaceTest(unittest.TestCase):
             with self.assertRaises(Problem):
                 self.call(route)
 
+    def test_profile_rings_require_reels_from_this_workspace(self):
+        with self.assertRaises(Problem):
+            self.call("owners", handles=["someone"])
+        self.sync()
+        self.assertEqual(self.call("workspace")["owners"], [])
+        self.call("owners", handles=["someone", "someone"])
+        self.assertEqual(self.call("workspace")["owners"], ["someone"])
+        for value in (None, "someone", ["absent"], [["someone"]], ["someone", None]):
+            with self.subTest(value=value), self.assertRaises(Problem):
+                self.call("owners", handles=value)
+        self.assertEqual(self.call("workspace")["owners"], ["someone"])
+        self.call("owners", handles=[])
+        self.assertEqual(self.call("workspace")["owners"], [])
+
     def test_expiry_disconnects(self):
         self.w.verified = -1000
-        with patch.object(self.api, "verify", side_effect=Problem("expired")):
-            with self.assertRaises(Problem):
-                self.call("workspace")
+        with (
+            patch.object(self.api, "verify", side_effect=Problem("expired")),
+            self.assertRaises(Problem),
+        ):
+            self.call("workspace")
         self.assertFalse(self.w.status()["connected"])
 
     def test_empty_workspace_cannot_draft(self):

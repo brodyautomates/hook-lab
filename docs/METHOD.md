@@ -34,6 +34,27 @@ A **fixed-age** comparison has matched duration and either a 24-hour or seven-da
 
 The research profile lists up to five reels at or above 1.5× and up to three below 0.75× per creator. These thresholds help with navigation. They are not statistical significance tests or forecasts.
 
+## Reading the Content Lab
+
+**The Field.** Each dot represents one reel with positive views and at least one known engagement counter. Known paid partnerships and pinned posts are excluded. Breakout ratio uses the reading selected by the comparison rules above. Views uses the latest reading, even if no baseline exists. With fewer than two eligible ratio dots, the chart starts in Views. A larger dot means more views. The axes use logarithmic spacing so an unusually large post leaves room for the others.
+
+Depth is the sum of available likes and comments divided by views at that same reading. If either counter is missing, depth can be understated. A genuine zero is retained. Depth does not measure watch time.
+
+The lines are medians across all eligible dots on the selected axes. Selecting a creator, opening format, period or quadrant keeps these references fixed. A value equal to the median counts on the higher side.
+
+| Quadrant | Across | Depth |
+| --- | --- | --- |
+| Ideal | Higher | Higher |
+| Loyal | Lower | Higher |
+| Clickbait | Higher | Lower |
+| Dud | Lower | Lower |
+
+These labels describe positions within this library. They cannot establish intent or audience loyalty. **Dual-High** requires at least 3× the creator baseline and at least 3× the median view count of three or more rated posts by other creators in the same age window and duration band. This second comparison uses one reading per eligible post. It can include later posts and creators with more reels have more weight. It is a description of this collection, not an industry benchmark.
+
+**Your posts** marks the profiles you selected and any specific cuts you confirmed in Ledger. The date filters use publication times and count backwards from the latest recorded capture. **Today** compares median multiples for two consecutive 30-day periods, using your rated posts when available. The second card counts rated reels at 3× or higher in the most recent seven days versus the seven before. A dash means no suitable readings. No background run occurs.
+
+**Radar** uses spoken openings from the past 12 weeks, excluding pinned and sponsored posts. It groups repeated words of four or more characters, skips common words and displays up to seven terms found in at least two reels. A term counts once per reel in its publication week, doubled for a reel at 3× or more. The counts beside words are distinct reels. These are patterns in your own selection of profiles.
+
 ## What counts as an opening
 
 Hook Lab takes the first sentence of an available transcript and stops at 26 whitespace-separated words. Where speech is absent it may display the post caption, labeled separately. Caption-only entries are excluded from spoken research, including blind comparisons.
@@ -56,6 +77,10 @@ The local writer transforms the topic and user-supplied spoken outcome into thre
 The [14 questions](https://github.com/brodyautomates/hook-lab/blob/main/.claude/skills/write-hooks/gate.md) combine script checks and editorial judgment. Missing figures, conflicting measurement words, near copies and some writing issues block saving. The number checker looks for exact numeric tokens and selected English number words in the proof note. It does not authenticate the note or establish that a number refers to the same event. Lexical similarity combines sequence matching and overlapping word pairs. At 0.8 or higher a copy is flagged. Synonyms, translations and paraphrases can evade a lexical test. See the [reproducible review exercise](https://github.com/brodyautomates/hook-lab/blob/main/docs/CASE-STUDY.md).
 
 An opening gets a matched reference only when the selected example is spoken, measured in a fixed window, belongs to the same labeled form and reached at least 1.5×. Even then the creator must verify the reasoning. Other ideas remain labeled as tests.
+
+## Blind comparison
+
+Two different spoken openings from one creator go head to head. Caption fallbacks, paid partnerships, pinned posts and posts without a view count stay out of this exercise. Repeated wording is grouped even when punctuation or capitalization differs. The most recent post with that wording represents it. The first round starts with a highly viewed example. Hook Lab favors a similar age and duration, then a visible difference in views. It shuffles the side of the leading example. The choice reveals raw views and the age bands. Topic, delivery and audience can also explain the difference.
 
 ## Following a published cut
 

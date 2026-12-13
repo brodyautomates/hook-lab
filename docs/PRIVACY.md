@@ -8,6 +8,7 @@ Hook Lab is a local, single-user application for your own computer. Use only acc
 | Apify request | The selected public handles or reel URLs, result limit, requested add-ons and charge cap go to the official Apify actor. |
 | Run data | A subset of each row is stored in a local SQLite file, including post IDs, handles, available counts, text, timing and capture date. Apify has its own run history and retention. |
 | Video file | Optional matching footage is read in the browser tab for playback and frame analysis. The application does not upload it, persist a copy or send it to a model. |
+| Profile rings | The Instagram profiles you select stay in the local database for the connected Apify account. This is a display preference. It grants no access to Instagram accounts or private metrics. |
 | Notes, voice and briefs | Stored in that account's local database. Downloaded Markdown and JSON copies go to your browser's download folder. |
 | Optional Claude use | See the [Claude guide](https://github.com/brodyautomates/hook-lab/blob/main/docs/CLAUDE.md) for the direct API payload and separate Claude Code workflow. |
 | Usage analytics | No Hook Lab telemetry, advertising pixels, third-party fonts or tracking scripts. External links open the named services when you choose them. |

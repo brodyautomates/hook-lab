@@ -13,18 +13,18 @@ from .research import form, spoken_words, text
 
 NUMBERS = re.compile(
     r"(?<!\w)(?:[$€£])?\d[\d,]*(?:\.\d+)?\s?(?:%|[kKmM]\b|[x×]\b|million\b|thousand\b|billion\b)?",
-    re.I,
+    re.IGNORECASE,
 )
 WORD_NUM = re.compile(
     r"\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|fifty|hundred|thousand|million|double[ds]?|tripled?)\b",
-    re.I,
+    re.IGNORECASE,
 )
 METRIC = re.compile(
     r"\b(saves?|views?|leads?|likes?|shares?|clients?|customers?|followers?|revenue|sales|hours?|minutes?|seconds?|dollars?|subscribers?|deals?|clicks?|downloads?)\b",
-    re.I,
+    re.IGNORECASE,
 )
 INTERNAL = re.compile(
-    r"\b(api|sdk|saas|repository|repo|cli|mcp|llm|kpi|rag|etl|roi)\b", re.I
+    r"\b(api|sdk|saas|repository|repo|cli|mcp|llm|kpi|rag|etl|roi)\b", re.IGNORECASE
 )
 
 
@@ -52,7 +52,7 @@ def numeric_issues(line, proof):
     if (
         values
         or re.search(
-            r"\b(best|most|fastest|only|never|always|first ever)\b", line, re.I
+            r"\b(best|most|fastest|only|never|always|first ever)\b", line, re.IGNORECASE
         )
     ) and units - supported:
         return "The proof note uses a different measure. Match each figure to its actual unit."
@@ -70,7 +70,7 @@ def numeric_issues(line, proof):
                     + re.escape(unit.group().rstrip("s"))
                     + r"s?\b",
                     proof[a.end() :].lstrip(),
-                    re.I,
+                    re.IGNORECASE,
                 )
                 for a in matches
             ):
@@ -130,7 +130,9 @@ def voice_profile(examples, avoid):
         "avoid": text(avoid, 320),
         "median": round(statistics.median(counts), 1) if lines else None,
         "questions": sum("?" in s for s in lines),
-        "first": sum(bool(re.search(r"\b(I|my|we|our)\b", s, re.I)) for s in lines),
+        "first": sum(
+            bool(re.search(r"\b(I|my|we|our)\b", s, re.IGNORECASE)) for s in lines
+        ),
         "openers": [x for x, n in openers.most_common(6) if n > 1],
         "leading": Counter(form(s) for s in lines).most_common(1)[0][0]
         if lines
@@ -313,7 +315,7 @@ def trim_filler(value):
             r"^(?:hi(?: guys)?|hey(?: everyone)?|so|today|in this video|i(?:'m| am) going to show you|here's how|let's talk about)\b[, :]*",
             "",
             copy,
-            flags=re.I,
+            flags=re.IGNORECASE,
         ).strip()
     return (copy[:1].upper() + copy[1:]) if copy else value
 
@@ -342,20 +344,22 @@ def candidates(brief, posts, voice):
         + "?"
     )
     if re.match(
-        r"^(how|why|what|can|could|when|which|where|will|does|do)\b", subject, re.I
+        r"^(how|why|what|can|could|when|which|where|will|does|do)\b",
+        subject,
+        re.IGNORECASE,
     ):
         compare = subject + "?"
-    elif re.match(r"^(I |we |my |our |you |the )", subject, re.I):
+    elif re.match(r"^(I |we |my |our |you |the )", subject, re.IGNORECASE):
         compare = subject + ". " + lead
     compare = (
         re.sub(
             r"^Why (.+?) (can|could|would|should|will|did|does|do) (.+)\?$",
             lambda m: "Why " + m[2] + " " + m[1] + " " + m[3] + "?",
             compare,
-            flags=re.I,
+            flags=re.IGNORECASE,
         )
         if not re.match(
-            r"^Why (can|could|would|should|will|did|does|do) ", compare, re.I
+            r"^Why (can|could|would|should|will|did|does|do) ", compare, re.IGNORECASE
         )
         else compare
     )

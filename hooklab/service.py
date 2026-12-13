@@ -8,10 +8,10 @@ import threading
 import time
 
 from . import VERSION, coach, playbook
-from .apify import Apify, Problem, plan, estimate, clean_id
+from .apify import Apify, Problem, estimate, estimate_items, plan, run_reference
 from .research import study
 from .store import Store
-from .writing import candidates, voice_profile, clean_brief, review, make_draft, sources
+from .writing import candidates, clean_brief, make_draft, review, sources, voice_profile
 
 
 class Workspace:
@@ -104,6 +104,7 @@ class Workspace:
                 "quote": ident,
                 "settings": body,
                 "rates": rates,
+                "items": estimate_items(body, rates),
                 "live": live,
                 "estimate": estimate(body, rates),
                 "cap": cap,
@@ -121,7 +122,7 @@ class Workspace:
             db.remember(run)
             return {"id": run}
         if action == "sync":
-            return db.sync(api, clean_id(data.get("run")))
+            return db.sync(api, run_reference(data.get("run")))
         # Every feature below requires at least one record from an owned Apify run.
         posts = db.posts(True)
         voice = db.get_pref("voice", {})
@@ -144,6 +145,14 @@ class Workspace:
             else:
                 ids.append(p["id"])
             return db.set_pref("favorites", ids)
+        if action == "owners":
+            handles = data.get("handles")
+            allowed = {post["creator"] for post in posts}
+            if not isinstance(handles, list) or any(
+                not isinstance(h, str) or h not in allowed for h in handles
+            ):
+                raise Problem("Pick your profiles from the connected Apify workspace.")
+            return db.set_pref("owners", sorted(set(handles)))
         if action == "voice":
             return db.set_pref(
                 "voice", voice_profile(data.get("examples"), data.get("avoid"))
