@@ -1,0 +1,34 @@
+HOOK LAB    /    FOUNDEROS
+
+1. Extract this whole ZIP. You need Python 3.9 or newer.
+   Get a current version from https://www.python.org/downloads/
+
+2. Open the extracted Hook Lab folder.
+
+   Mac      Double-click Start Hook Lab.command
+   Windows  Double-click Start Hook Lab.cmd
+   Linux    Open a terminal here and run  python3 hooklab.py
+
+   If the launcher is blocked, leave your security settings on.
+   Open a terminal in this folder. On Mac use  python3 hooklab.py
+   On Windows use  py -3 hooklab.py
+
+3. Keep the terminal open. Your browser opens a local 127.0.0.1 address.
+   If it doesn't, copy the address printed in the terminal.
+
+4. Connect your own Apify account.
+   Get the token at https://console.apify.com/settings/integrations
+   Paste it only in your running local app. Keep it out of chat and GitHub.
+
+5. Choose reels. Pick Existing run to read your own previous Instagram Reel
+   Scraper run, or enter one public handle under New run. Keep transcripts on
+   for spoken hooks. Check pricing and the cap before you start a paid run.
+
+6. Pick an opening in Blind comparison. Reveal the view counts. Choose
+   Study A or Study B, then Write from this. Save your reviewed shoot brief.
+
+Press Ctrl+C in the terminal to stop. A running Apify job continues in the
+cloud until it finishes or you stop it in Apify Console.
+
+More help and screen-by-screen instructions
+https://github.com/brodyautomates/hook-lab/blob/main/docs/START.md

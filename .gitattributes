@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.jpg binary
+*.mp4 binary
+*.gif binary
+*.cmd text eol=crlf
+hooklab/app.html linguist-generated=true
+THIRD_PARTY.md linguist-generated=true

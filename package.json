@@ -1,0 +1,33 @@
+{
+  "name": "hook-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Study short videos, draft openings with evidence, and track the cut you ship.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "test:browser": "node studio/tests/browser.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "format": "prettier --write 'studio/**/*.{tsx,ts,mjs,css}' 'scripts/*.mjs' docs/guide.css docs/guide.js docs/index.html",
+    "brand": "node scripts/brand.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
+    "lucide-react": "1.91.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2"
+  }
+}

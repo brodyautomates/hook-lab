@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Hook Lab by FounderOS. Compare real Instagram openings, check the claim and turn the best idea into a shoot brief. Runs on your computer with Apify."
+    />
+    <meta property="og:title" content="Hook Lab · FounderOS" />
+    <meta
+      property="og:image"
+      content="https://brodyautomates.github.io/hook-lab/assets/social.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#141719" />
+    <title>Hook Lab by FounderOS — Get started</title>
+    <link rel="icon" href="assets/mark.png" />
+    <link rel="stylesheet" href="guide.css" />
+  </head>
+  <body>
+    <header class="wrap between">
+      <a href="https://founderos.sh"
+        ><img
+          class="logo"
+          width="163"
+          src="assets/founderos.svg"
+          alt="FounderOS"
+      /></a>
+      <nav>
+        <a href="#start">Install</a
+        ><a href="https://github.com/brodyautomates/hook-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="wrap hero">
+        <article>
+          <div class="tag"><i></i>Short-form research studio</div>
+          <h1>Hook Lab<em>.</em></h1>
+          <p>
+            See which opening got more views. Check the transcript, borrow the
+            structure and leave with a first line you can prove.
+          </p>
+          <div class="actions">
+            <a
+              class="button"
+              href="https://github.com/brodyautomates/hook-lab/releases/latest/download/Hook-Lab.zip"
+              >Download Hook Lab <span>↓</span></a
+            ><a href="#start">Setup guide ↓</a>
+          </div>
+          <small>Mac, Windows and Linux · Python 3.9+ · Apify required</small>
+        </article>
+        <figure id="watch">
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="assets/workspace.jpg"
+            width="1440"
+            height="966"
+            aria-label="Hook Lab walkthrough with on-screen instructions and fictional reels"
+            src="assets/walkthrough.mp4"
+          ></video>
+          <figcaption class="between">
+            <span>Watch the workflow · Silent, with on-screen instructions</span
+            ><a href="assets/walkthrough.mp4">Open video ↗</a>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="start" class="wrap panel">
+        <div class="steps">
+          <div>
+            <div class="tag">01 &nbsp; / &nbsp; Run locally</div>
+            <h2>Open the folder.</h2>
+            <p>
+              Get <a href="https://www.python.org/downloads/">Python</a> if you
+              need it. Extract the full ZIP. Choose your system and open the app
+              from inside the extracted folder.
+            </p>
+            <div class="platforms" role="group" aria-label="Operating system">
+              <button data-os="mac" aria-pressed="true">Mac</button
+              ><button data-os="windows" aria-pressed="false">Windows</button
+              ><button data-os="linux" aria-pressed="false">Linux</button>
+            </div>
+            <p id="hint">
+              Double-click Start Hook Lab.command or run the command below in
+              Terminal.
+            </p>
+            <div class="code between">
+              <code>python3 hooklab.py</code><button id="copy">Copy</button>
+            </div>
+            <small
+              >Keep the terminal open while you work. The server prints the
+              local address to use.</small
+            >
+          </div>
+          <div>
+            <div class="tag">02 &nbsp; / &nbsp; Connect</div>
+            <h2>Bring your reels.</h2>
+            <p>
+              Get your token from
+              <a href="https://console.apify.com/settings/integrations"
+                >Apify Console ↗</a
+              >. Paste it into the app at <strong>127.0.0.1</strong> on your own
+              computer. Never post a token on this page or in GitHub.
+            </p>
+            <h3>Already have an Apify run?</h3>
+            <p>
+              Pick <strong>Existing run</strong> to open a completed Instagram
+              Reel Scraper run from your account.
+            </p>
+            <h3>First time here?</h3>
+            <p>
+              Try one public handle and six reels with transcripts. Review
+              <a href="https://apify.com/apify/instagram-reel-scraper/pricing"
+                >Apify pricing</a
+              >
+              and set your cap before confirming a new run.
+            </p>
+          </div>
+          <div>
+            <div class="tag">03 &nbsp; / &nbsp; Make a brief</div>
+            <h2>Pick a first line.</h2>
+            <p>
+              Choose between two openings before you see the counts. Inspect the
+              timing, the turn and the payoff. In <strong>Write</strong>, use
+              your own evidence to shape the idea.
+            </p>
+            <p>
+              Review the 14 questions, then download a shoot brief. When you
+              publish the cut, connect it to a new Apify reading and add any
+              private retention figures you own.
+            </p>
+            <a
+              class="read"
+              href="https://github.com/brodyautomates/hook-lab/blob/main/docs/START.md"
+              >Read the full guide ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="wrap deep">
+        <div>
+          <div class="tag">The editorial test</div>
+          <h2>“My best reel got 10,000 saves.”</h2>
+          <p>
+            It sounds specific. But where is the evidence? See how a small set
+            of invented claims exposed a gap in the original checker.
+          </p>
+          <a
+            class="read"
+            href="https://github.com/brodyautomates/hook-lab/blob/main/docs/CASE-STUDY.md"
+            >See the 24-line test ↗</a
+          >
+        </div>
+        <div class="stat">
+          <b>8 <em>/ 8</em></b>
+          <p>unsupported figures flagged in this exercise</p>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap between">
+      <span
+        >By Brody Glanville ·
+        <a href="https://founderos.sh">FounderOS ↗</a></span
+      >
+      <nav>
+        <a
+          href="https://github.com/brodyautomates/hook-lab/blob/main/docs/PRIVACY.md"
+          >Privacy</a
+        ><a
+          href="https://github.com/brodyautomates/hook-lab/blob/main/docs/METHOD.md"
+          >Method</a
+        ><a href="https://github.com/brodyautomates/hook-lab/releases"
+          >Releases ↗</a
+        >
+      </nav>
+    </footer>
+    <script src="guide.js"></script>
+  </body>
+</html>
