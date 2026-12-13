@@ -76,9 +76,8 @@ async function panel(name, html, height, cl = "") {
 }
 try {
   await panel("cover", cover, 456);
-  await panel("social", cover, 640, "social");
   const bands = [
-    ["start", "Start with Apify"],
+    ["quick-start", "Start with Apify"],
     ["research", "Find the opening"],
     ["write", "Write, review, film"],
     ["build", "Inside the repo"],
@@ -96,6 +95,8 @@ try {
     150,
     "blue",
   );
+  // Emit the 1x share card last so subsequent artwork never inherits a CSS-scale capture.
+  await panel("social", cover, 640, "social");
 } finally {
   await b.close();
 }

@@ -8,7 +8,7 @@
 
 Free, open-source software for Mac, Windows and Linux. **Requires Python 3.9+ and your own [Apify account](https://console.apify.com/).** Apify usage can cost money. The app previews the price and asks you to confirm a cap for each new run. Claude is optional.
 
-<p align="center"><img src="docs/assets/start.png" width="100%" alt="01. Start with Apify"></p>
+<p align="center"><img src="docs/assets/quick-start.png" width="100%" alt="01. Start with Apify"></p>
 
 1. [Download the ZIP](https://github.com/brodyautomates/hook-lab/releases/latest/download/Hook-Lab.zip) and extract the whole folder. Install [Python](https://www.python.org/downloads/) if you need it.
 2. Open **Start Hook Lab.command** on Mac or **Start Hook Lab.cmd** on Windows. On Linux run `python3 hooklab.py` in the extracted folder. Keep the terminal open.
