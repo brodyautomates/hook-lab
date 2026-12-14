@@ -1,12 +1,18 @@
 @font-face {
   font-family: Geist;
-  src: url(assets/geist.woff2) format("woff2");
+  src:
+    url(assets/geist.woff2?v=2) format("woff2"),
+    url(https://raw.githubusercontent.com/brodyautomates/hook-lab/main/docs/assets/geist.woff2)
+      format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: Mono;
-  src: url(assets/mono.woff2) format("woff2");
+  src:
+    url(assets/mono.woff2?v=2) format("woff2"),
+    url(https://raw.githubusercontent.com/brodyautomates/hook-lab/main/docs/assets/mono.woff2)
+      format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -36,6 +42,7 @@ body {
 nav,
 .actions,
 .platforms,
+.gallery,
 .tag {
   display: flex;
   align-items: center;
@@ -47,6 +54,42 @@ nav,
 nav {
   font-weight: 500;
 }
+[hidden] {
+  display: none !important;
+}
+.destination {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  --gap: clamp(36px, 5vw, 70px);
+  gap: var(--gap);
+}
+.hero {
+  order: -2;
+  margin-bottom: calc(-1 * var(--gap));
+}
+#watch:target ~ main .film,
+#start:target ~ main .panel {
+  order: -1;
+}
+body:not(:has(.destination:target)) header a[href="#preview"],
+#watch:target ~ header a[href="#watch"],
+#start:target ~ header a[href="#start"] {
+  color: var(--lime);
+}
+:focus-visible,
+.choice:focus-visible + .pill {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+}
+
 header,
 footer {
   padding: 22px 0;
@@ -161,19 +204,48 @@ code {
 .actions small {
   font-size: 13px;
 }
-.choose {
-  margin-bottom: 15px;
-}
-.previews {
-  display: flex;
+/* Native choices keep the guide usable without JavaScript. */
+.gallery,
+.platforms {
+  position: relative;
+  flex-wrap: wrap;
   gap: 6px;
 }
-.previews button {
-  border-radius: 24px;
-  padding: 8px 18px;
-  font-size: 14px;
+.choice {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  margin: 0;
 }
+.pill {
+  padding: 10px 16px;
+}
+.gallery .pill {
+  padding: 9px 18px;
+}
+.gallery .view,
+.instructions {
+  display: none;
+  width: 100%;
+}
+#view-field:checked ~ #field-panel,
+#view-today:checked ~ #today-panel,
+#view-radar:checked ~ #radar-panel,
+#os-mac:checked ~ #mac-panel,
+#os-windows:checked ~ #windows-panel,
+#os-linux:checked ~ #linux-panel {
+  display: block;
+}
+.choice:checked + .pill {
+  background: var(--lime);
+  color: #192312;
+}
+
 .watch {
+  margin-left: auto;
   display: inline-flex;
   gap: 8px;
   align-items: center;
@@ -184,17 +256,16 @@ code {
   color: var(--lime);
   font-size: 18px;
 }
-.gallery {
-  margin-bottom: 60px;
+.view {
+  margin-top: 9px;
 }
 .gallery img {
   width: 100%;
-  display: block;
   height: auto;
-}
-.gallery #expand {
   display: block;
-  cursor: zoom-in;
+}
+.frame {
+  position: relative;
   overflow: hidden;
   border-radius: 21px;
   border: 1px solid #cffbe12b;
@@ -202,6 +273,44 @@ code {
     0 28px 85px #02100e55,
     0 0 0 6px #c8ffdb08;
 }
+/* The active word in the screenshot is larger and shifts the tab boundaries. */
+.image-tabs {
+  display: grid;
+  position: absolute;
+  left: 16.3%;
+  top: 11.6%;
+  width: 24.8%;
+  height: 6%;
+  grid-template-columns: 21% 29% 50%;
+}
+#today-panel .image-tabs {
+  grid-template-columns: 31% 29% 40%;
+}
+#radar-panel .image-tabs {
+  grid-template-columns: 21% 39% 40%;
+}
+.image-radar {
+  position: absolute;
+  left: 0.9%;
+  width: 12%;
+  top: 50.5%;
+  height: 4.3%;
+}
+.image-tabs label,
+.image-radar {
+  cursor: pointer;
+  border-radius: 5px;
+}
+.image-tabs label:hover,
+.image-radar:hover {
+  background: #c5fa9f21;
+  box-shadow: inset 0 0 0 1px #c5fa9f80;
+}
+.expand {
+  color: var(--lime);
+  font-weight: 550;
+}
+
 .gallery figcaption {
   margin-top: 20px;
   flex-wrap: wrap;
@@ -211,15 +320,45 @@ code {
   font-size: 12px;
 }
 .film {
-  padding-bottom: 0;
-  scroll-margin-top: 0;
+  padding-block: 0;
+  align-items: start;
 }
+.player {
+  position: relative;
+}
+.play {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--lime);
+  color: #192312;
+  padding: 15px 21px;
+  border-radius: 50px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 5px 28px #081b19a6;
+  font-weight: 620;
+}
+.play:hover {
+  background: #e1ffc4;
+}
+.play span:last-child {
+  font: 500 12px Mono;
+  opacity: 0.76;
+}
+#video-status {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
 .film h2 {
+  text-wrap: balance;
   font-size: clamp(34px, 3.5vw, 54px);
 }
-#start {
-  scroll-margin-top: 24px;
-}
+
 p,
 figcaption,
 small,
@@ -231,6 +370,7 @@ strong {
   font-weight: 550;
 }
 button,
+.pill,
 .button {
   background: #dafced17;
   color: inherit;
@@ -251,6 +391,7 @@ button,
   margin-left: 16px;
 }
 button:hover,
+.pill:hover,
 .button:hover {
   background: #444b47;
   text-decoration: none;
@@ -294,14 +435,12 @@ figcaption {
   border: 1px solid var(--line);
 }
 .platforms {
-  margin: 26px 0 16px;
-  gap: 5px;
-  flex-wrap: wrap;
+  margin-top: 26px;
 }
-button[aria-pressed="true"] {
-  background: var(--lime);
-  color: #192312;
+.instructions {
+  margin-top: 10px;
 }
+
 .code {
   padding: 8px 8px 8px 13px;
   background: #112120;
@@ -325,7 +464,7 @@ p + p {
 }
 .deep {
   grid-template-columns: 1fr 0.55fr;
-  padding-inline: 3vw;
+  padding: 0 3vw clamp(55px, 7vw, 112px);
   gap: 12%;
 }
 .deep h2 {
@@ -382,11 +521,11 @@ footer {
     max-width: 100%;
     order: 3;
   }
-  .film {
-    padding-bottom: 0;
+  .film figure {
+    grid-row: 1;
   }
   .deep {
-    padding: 61px 0;
+    padding: 0 0 61px;
   }
   .hero h1 {
     font-size: clamp(54px, 9vw, 80px);
@@ -414,7 +553,7 @@ footer {
   .steps {
     padding: 21px;
   }
-  .platforms button {
+  .platforms .pill {
     padding: 10px 11px;
   }
   button,
@@ -424,8 +563,14 @@ footer {
   .tag {
     font-size: 11px;
   }
-  header nav a:first-child {
-    display: none;
+  header nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  header.between {
+    gap: 16px;
+    padding-block: 17px;
   }
   .wrap.hero {
     max-width: 440px;
@@ -454,37 +599,58 @@ footer {
     flex: 1;
     min-width: 84px;
   }
-  .previews {
+  .gallery {
     gap: 5px;
   }
-  .previews button {
+  .gallery .pill {
     font-size: 13px;
-    padding: 8px 13px;
+    padding: 9px 12px;
   }
-  .choose .watch {
-    width: 32px;
-    height: 32px;
+  .gallery .watch {
+    width: 36px;
+    height: 36px;
     justify-content: center;
     font-size: 0;
     gap: 0;
     border: 1px solid #dfffed55;
     border-radius: 50%;
   }
-  .choose .watch span {
+  .gallery .watch span {
     font-size: 15px;
   }
-  .gallery {
-    margin-bottom: 36px;
-  }
-  .gallery #expand {
+  .frame {
     border-radius: 16px;
   }
+  .image-tabs {
+    left: 2%;
+    top: 11%;
+    width: 72%;
+    height: 6.6%;
+    grid-template-columns: 21% 30% 49%;
+  }
+  #today-panel .image-tabs {
+    grid-template-columns: 32% 30% 38%;
+  }
+  #radar-panel .image-tabs {
+    grid-template-columns: 21% 41% 38%;
+  }
+  .image-radar {
+    display: none;
+  }
+  .play {
+    font-size: 13px;
+    padding: 12px 15px;
+    gap: 9px;
+  }
+  .film figcaption {
+    flex-wrap: wrap;
+    row-gap: 7px;
+  }
+
   .button span {
     margin-left: 5px;
   }
-  .choose.between {
-    gap: 4px;
-  }
+
   .button {
     font-size: 15px;
     padding: 13px;
@@ -521,8 +687,20 @@ footer {
   color: var(--lime);
   text-decoration: none;
 }
-.film {
-  padding-bottom: 0;
+@media (max-width: 375px) {
+  .gallery .pill,
+  .platforms .pill {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+  .gallery .watch {
+    width: 32px;
+    height: 32px;
+  }
+  .gallery,
+  .platforms {
+    gap: 4px;
+  }
 }
 @media (min-width: 1001px) and (max-width: 1150px) {
   .hero p {

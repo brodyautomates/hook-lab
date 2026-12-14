@@ -26,6 +26,8 @@ npx playwright install chromium
 npm run test:browser
 ```
 
+Run `node studio/tests/guide.mjs` to check the public guide at desktop and phone sizes. Add `GUIDE_URL=https://brodyautomates.github.io/hook-lab/` to check a deployment. Use `USE_CHROME=1` with the guide test for an installed Chrome with H.264 support.
+
 Use `USE_CHROME=1 npm run test:browser` with installed Chrome instead. On Windows set `$env:USE_CHROME = "1"` in PowerShell before running the command. `npm run dev` watches frontend changes. Restart the Python process after a new build to serve it. `npm run format` formats the TypeScript and guide sources. To regenerate the project artwork, use `npm run brand` after installing Playwright Chromium.
 
 ## Package a release

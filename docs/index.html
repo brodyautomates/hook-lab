@@ -31,19 +31,24 @@
     <meta name="theme-color" content="#182826" />
     <title>Hook Lab by FounderOS — Get started</title>
     <link rel="icon" href="assets/mark.png" />
-    <link rel="stylesheet" href="guide.css" />
+    <link rel="stylesheet" href="guide.css?v=2" />
   </head>
   <body>
-    <header class="wrap between">
+    <!-- Each shared URL opens at the top. Its section moves directly under the title. -->
+    <span class="destination" id="watch" aria-hidden="true"></span>
+    <span class="destination" id="start" aria-hidden="true"></span>
+    <header id="preview" class="wrap between">
       <a href="https://founderos.sh"
         ><img
           class="logo"
           width="163"
-          src="assets/founderos.svg"
+          src="assets/founderos.svg?v=2"
           alt="FounderOS"
       /></a>
       <nav aria-label="Resources">
-        <a href="#watch">Walkthrough</a><a href="#start">Install</a>
+        <a href="#preview">Preview</a>
+        <a href="#watch">Walkthrough</a>
+        <a href="#start">Install</a>
         <a href="https://github.com/brodyautomates/hook-lab">GitHub ↗</a>
       </nav>
     </header>
@@ -64,51 +69,203 @@
             <small>Apify required · Python 3.9+</small>
           </div>
         </article>
-        <figure class="gallery" aria-label="Content Lab screenshots">
-          <div class="between choose">
-            <div class="previews" role="group" aria-label="Preview a view">
-              <button data-view="field" aria-pressed="true">Breakouts</button>
-              <button data-view="today" aria-pressed="false">Today</button>
-              <button data-view="radar" aria-pressed="false">Radar</button>
-            </div>
-            <a class="watch" href="#watch"
-              ><span aria-hidden="true">▷</span> Watch the walkthrough</a
-            >
-          </div>
-          <a
-            id="expand"
-            href="assets/field.jpg"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Open full size screenshot"
-          >
+      </section>
+      <section class="wrap gallery" aria-label="Workspace preview">
+        <input
+          class="choice"
+          type="radio"
+          name="view"
+          id="view-field"
+          value="field"
+          aria-labelledby="view-field-label"
+          aria-controls="field-panel"
+          checked
+        />
+        <label
+          class="pill"
+          id="view-field-label"
+          data-view="field"
+          for="view-field"
+          >Breakouts</label
+        >
+        <input
+          class="choice"
+          type="radio"
+          name="view"
+          id="view-today"
+          value="today"
+          aria-labelledby="view-today-label"
+          aria-controls="today-panel"
+        />
+        <label
+          class="pill"
+          id="view-today-label"
+          data-view="today"
+          for="view-today"
+          >Today</label
+        >
+        <input
+          class="choice"
+          type="radio"
+          name="view"
+          id="view-radar"
+          value="radar"
+          aria-labelledby="view-radar-label"
+          aria-controls="radar-panel"
+        />
+        <label
+          class="pill"
+          id="view-radar-label"
+          data-view="radar"
+          for="view-radar"
+          >Radar</label
+        >
+        <a class="watch" href="#watch"
+          ><span aria-hidden="true">▷</span> Watch the walkthrough</a
+        >
+        <figure id="field-panel" class="view">
+          <div class="frame">
             <picture>
               <source
                 media="(max-width: 590px)"
-                srcset="assets/field-mobile.jpg"
+                srcset="assets/field-mobile.jpg?v=2"
                 width="390"
                 height="844"
               />
               <img
-                id="shot"
-                src="assets/field.jpg"
-                alt="Breakouts view in Hook Lab. Each point shows one reel’s views against its creator’s baseline and the share of likes and comments per view."
+                src="assets/field.jpg?v=2"
+                alt="Each point plots a reel’s relative views and engagement. Rings mark your posts."
                 width="1440"
                 height="966"
                 fetchpriority="high"
               />
             </picture>
-          </a>
+            <div class="image-tabs" aria-hidden="true">
+              <label for="view-today" title="Today"></label>
+              <label for="view-radar" title="Radar"></label>
+              <label for="view-field" title="Breakouts"></label>
+            </div>
+            <label
+              class="image-radar"
+              for="view-radar"
+              aria-hidden="true"
+              title="Radar"
+            ></label>
+          </div>
           <figcaption class="between">
-            <span id="insight" aria-live="polite"
+            <span
               >One dot per reel. Look for openings with both strong views and
               high engagement.</span
             >
-            <span>Workspace preview · Fictional reels</span>
+            <span
+              >Fictional reels &nbsp; · &nbsp;
+              <a
+                class="expand"
+                href="assets/field.jpg?v=2"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Open full-size Breakouts screenshot"
+                >Full size ↗</a
+              ></span
+            >
+          </figcaption>
+        </figure>
+        <figure id="today-panel" class="view">
+          <div class="frame">
+            <picture>
+              <source
+                media="(max-width: 590px)"
+                srcset="assets/today-mobile.jpg?v=2"
+                width="390"
+                height="844"
+              />
+              <img
+                src="assets/today.jpg?v=2"
+                alt="Today shows a creator’s median relative views and recent breakout count."
+                width="1440"
+                height="966"
+                fetchpriority="low"
+              />
+            </picture>
+            <div class="image-tabs" aria-hidden="true">
+              <label for="view-today" title="Today"></label>
+              <label for="view-radar" title="Radar"></label>
+              <label for="view-field" title="Breakouts"></label>
+            </div>
+            <label
+              class="image-radar"
+              for="view-radar"
+              aria-hidden="true"
+              title="Radar"
+            ></label>
+          </div>
+          <figcaption class="between">
+            <span
+              >Compare the last 30 days with the month before and count recent
+              3× posts.</span
+            >
+            <span
+              >Fictional reels &nbsp; · &nbsp;
+              <a
+                class="expand"
+                href="assets/today.jpg?v=2"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Open full-size Today screenshot"
+                >Full size ↗</a
+              ></span
+            >
+          </figcaption>
+        </figure>
+        <figure id="radar-panel" class="view">
+          <div class="frame">
+            <picture>
+              <source
+                media="(max-width: 590px)"
+                srcset="assets/radar-mobile.jpg?v=2"
+                width="390"
+                height="844"
+              />
+              <img
+                src="assets/radar.jpg?v=2"
+                alt="Radar shows a stacked area chart of recurring words in spoken openings."
+                width="1440"
+                height="966"
+                fetchpriority="low"
+              />
+            </picture>
+            <div class="image-tabs" aria-hidden="true">
+              <label for="view-today" title="Today"></label>
+              <label for="view-radar" title="Radar"></label>
+              <label for="view-field" title="Breakouts"></label>
+            </div>
+            <label
+              class="image-radar"
+              for="view-radar"
+              aria-hidden="true"
+              title="Radar"
+            ></label>
+          </div>
+          <figcaption class="between">
+            <span
+              >Trace the words that keep coming up in spoken openings across
+              twelve weeks.</span
+            >
+            <span
+              >Fictional reels &nbsp; · &nbsp;
+              <a
+                class="expand"
+                href="assets/radar.jpg?v=2"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Open full-size Radar screenshot"
+                >Full size ↗</a
+              ></span
+            >
           </figcaption>
         </figure>
       </section>
-      <section id="start" class="wrap panel">
+      <section class="wrap panel" aria-label="Install Hook Lab">
         <div class="steps">
           <div>
             <div class="tag">01 &nbsp; / &nbsp; Run locally</div>
@@ -119,16 +276,87 @@
               from inside the extracted folder.
             </p>
             <div class="platforms" role="group" aria-label="Operating system">
-              <button data-os="mac" aria-pressed="true">Mac</button
-              ><button data-os="windows" aria-pressed="false">Windows</button
-              ><button data-os="linux" aria-pressed="false">Linux</button>
-            </div>
-            <p id="hint">
-              Double-click Start Hook Lab.command or run the command below in
-              Terminal.
-            </p>
-            <div class="code between">
-              <code>python3 hooklab.py</code><button id="copy">Copy</button>
+              <input
+                class="choice"
+                type="radio"
+                name="os"
+                id="os-mac"
+                value="mac"
+                aria-labelledby="os-mac-label"
+                aria-controls="mac-panel"
+                checked
+              />
+              <label class="pill" id="os-mac-label" data-os="mac" for="os-mac"
+                >Mac</label
+              >
+              <input
+                class="choice"
+                type="radio"
+                name="os"
+                id="os-windows"
+                value="windows"
+                aria-labelledby="os-windows-label"
+                aria-controls="windows-panel"
+              />
+              <label
+                class="pill"
+                id="os-windows-label"
+                data-os="windows"
+                for="os-windows"
+                >Windows</label
+              >
+              <input
+                class="choice"
+                type="radio"
+                name="os"
+                id="os-linux"
+                value="linux"
+                aria-labelledby="os-linux-label"
+                aria-controls="linux-panel"
+              />
+              <label
+                class="pill"
+                id="os-linux-label"
+                data-os="linux"
+                for="os-linux"
+                >Linux</label
+              >
+              <div class="instructions" id="mac-panel">
+                <p>
+                  Double-click <strong>Start Hook Lab.command</strong> or run
+                  this in Terminal.
+                </p>
+                <div class="code between">
+                  <code>python3 hooklab.py</code>
+                  <button class="copy" type="button" aria-live="polite" hidden>
+                    Copy
+                  </button>
+                </div>
+              </div>
+              <div class="instructions" id="windows-panel">
+                <p>
+                  Double-click <strong>Start Hook Lab.cmd</strong> or run this
+                  in PowerShell.
+                </p>
+                <div class="code between">
+                  <code>py -3 hooklab.py</code>
+                  <button class="copy" type="button" aria-live="polite" hidden>
+                    Copy
+                  </button>
+                </div>
+              </div>
+              <div class="instructions" id="linux-panel">
+                <p>
+                  Open a terminal in the extracted Hook Lab folder and run this
+                  command.
+                </p>
+                <div class="code between">
+                  <code>python3 hooklab.py</code>
+                  <button class="copy" type="button" aria-live="polite" hidden>
+                    Copy
+                  </button>
+                </div>
+              </div>
             </div>
             <small
               >Keep the terminal open while you work. The server prints the
@@ -183,7 +411,7 @@
           </div>
         </div>
       </section>
-      <section class="wrap film" id="watch">
+      <section class="wrap film" aria-label="Walkthrough">
         <div>
           <div class="tag"><i></i>Walkthrough</div>
           <h2>From outlier to opening line.</h2>
@@ -192,41 +420,59 @@
             baseline and watch a made-up claim get flagged before filming.
           </p>
           <div class="chapters" aria-label="Walkthrough chapters" role="group">
-            <a href="assets/walkthrough.mp4#t=0"
+            <a href="assets/walkthrough.mp4?v=2#t=0"
               ><time>0:00</time>Connect Apify</a
             >
-            <a href="assets/walkthrough.mp4#t=3.6"
+            <a href="assets/walkthrough.mp4?v=2#t=3.6"
               ><time>0:04</time>Find a breakout</a
             >
-            <a href="assets/walkthrough.mp4#t=16.2"
+            <a href="assets/walkthrough.mp4?v=2#t=16.2"
               ><time>0:16</time>Compare two openings</a
             >
-            <a href="assets/walkthrough.mp4#t=23.2"
+            <a href="assets/walkthrough.mp4?v=2#t=23.2"
               ><time>0:23</time>Inspect the baseline and transcript</a
             >
-            <a href="assets/walkthrough.mp4#t=34.5"
+            <a href="assets/walkthrough.mp4?v=2#t=34.5"
               ><time>0:35</time>Write and check the claim</a
             >
-            <a href="assets/walkthrough.mp4#t=51.6"
+            <a href="assets/walkthrough.mp4?v=2#t=51.6"
               ><time>0:52</time>Save the brief and log a result</a
             >
           </div>
-          <a class="read" href="#start">Set up Hook Lab ↑</a>
+          <a class="read" href="#start">Set up Hook Lab →</a>
         </div>
         <figure>
-          <video
-            controls
-            playsinline
-            preload="none"
-            poster="assets/field.jpg"
-            width="1440"
-            height="966"
-            aria-label="Hook Lab walkthrough with on-screen instructions and fictional reels"
-            src="assets/walkthrough.mp4"
-          ></video>
+          <div class="player">
+            <video
+              controls
+              playsinline
+              muted
+              preload="none"
+              poster="assets/field.jpg?v=2"
+              width="1440"
+              height="966"
+              aria-label="Hook Lab walkthrough with on-screen instructions and fictional reels"
+            >
+              <source src="assets/walkthrough.mp4?v=2" type="video/mp4" />
+              <source
+                src="https://raw.githubusercontent.com/brodyautomates/hook-lab/main/docs/assets/walkthrough.mp4"
+                type="video/mp4"
+              />
+            </video>
+            <button type="button" class="play" hidden>
+              <span aria-hidden="true">▶</span> Play walkthrough
+              <span>1:09</span>
+            </button>
+          </div>
+          <p id="video-status" role="status" hidden></p>
           <figcaption class="between">
             <span>Silent · On-screen instructions · Fictional reels</span
-            ><a href="assets/walkthrough.mp4">Open video ↗</a>
+            ><a
+              href="https://raw.githubusercontent.com/brodyautomates/hook-lab/main/docs/assets/walkthrough.mp4"
+              rel="noreferrer"
+              target="_blank"
+              >Download MP4 ↓</a
+            >
           </figcaption>
         </figure>
       </section>
@@ -267,6 +513,6 @@
         >
       </nav>
     </footer>
-    <script src="guide.js"></script>
+    <script src="guide.js?v=2"></script>
   </body>
 </html>
